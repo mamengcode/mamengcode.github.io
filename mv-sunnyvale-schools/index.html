@@ -1390,6 +1390,98 @@
               }
             ]
           }
+        },
+        {
+          "id": "louis-e-stocklmeir",
+          "name": "Louis E. Stocklmeir Elementary School",
+          "formerName": null,
+          "district": "Cupertino Union School District",
+          "districtShort": "CUSD",
+          "city": "Sunnyvale",
+          "grades": "K–5",
+          "greatSchools": {
+            "url": "https://www.greatschools.org/california/sunnyvale/5450-Louis-E.-Stocklmeir-Elementary-School/",
+            "dataYear": "2026",
+            "overallRating": 10,
+            "testScores": 10,
+            "studentProgress": 10,
+            "equity": null,
+            "equityMissingReason": "Not displayed on GreatSchools 2026 profile page",
+            "totalStudents": 840,
+            "studentsPerTeacher": 24,
+            "studentsPerTeacherLabel": "24:1",
+            "reviewScore": 4.0,
+            "reviewCount": 25
+          },
+          "niche": {
+            "url": "https://www.niche.com/k12/louis-e-stocklmeir-elementary-school-sunnyvale-ca/",
+            "dataYear": "2027 (2024–25 SBAC)",
+            "overallGrade": "A-",
+            "caElementaryRank": null,
+            "caElementaryTotal": 5761,
+            "caRankNote": "Unranked on Niche CA list (#76 of 254 Santa Clara County; #273 of 849 Bay Area)",
+            "readingProficiencyPct": 73,
+            "mathProficiencyPct": 77,
+            "reviewScore": 4.7,
+            "reviewCount": 3
+          },
+          "schoolDigger": {
+            "url": "https://www.schooldigger.com/go/CA/schools/1029001153/school.aspx",
+            "dataYear": "2026 (2025–26 tests)",
+            "caElementaryRank": 558,
+            "caElementaryTotal": 5817,
+            "stars": 5,
+            "percentile": 90
+          },
+          "reviews": {
+            "recencySummary": "2018–2026 (GreatSchools through 2024; Niche 2023–2026)",
+            "positives": [
+              {
+                "theme": "Supportive teachers & whole-child STEM/arts activities",
+                "detail": "2023–2026 reviews on both GreatSchools and Niche highlight caring, supportive teachers and abundant STEM, sports, music, and community events (such as movie nights).",
+                "tags": [
+                  "Teachers",
+                  "Programs",
+                  "Community"
+                ],
+                "source": "Both",
+                "recency": "2023–2026"
+              },
+              {
+                "theme": "Spacious play structures & broad peer network",
+                "detail": "Parents and students praise large playgrounds, good facilities, and the large 840-student community offering plenty of peer friendships.",
+                "tags": [
+                  "Facilities",
+                  "Community"
+                ],
+                "source": "Both",
+                "recency": "2023–2024"
+              }
+            ],
+            "negatives": [
+              {
+                "theme": "Mixed academic rigor vs. comfort-zone pacing",
+                "detail": "A 2023 Niche reviewer felt coursework was too easy without pushing students beyond their comfort zone, whereas earlier 2018 GreatSchools critiques cited heavy 4th-grade homework and test-score focus.",
+                "tags": [
+                  "Academics",
+                  "Teachers"
+                ],
+                "source": "Both",
+                "recency": "2018–2023"
+              },
+              {
+                "theme": "Principal responsiveness & bullying/size concerns",
+                "detail": "A 1-star April 2023 GreatSchools parent criticized principal inaction ('Principal does nothing'), a 2023 Niche review noted bullying/teasing can occur easily, and reviews note drop-off traffic and large-school feel.",
+                "tags": [
+                  "Admin",
+                  "Community",
+                  "Facilities"
+                ],
+                "source": "Both",
+                "recency": "2018–2024"
+              }
+            ]
+          }
         }
       ]
     };
@@ -1448,14 +1540,14 @@
         strip.innerHTML = `<div class="kpi-card">No schools match your current filter.</div>`;
         return;
       }
-      const bestSD = [...list].sort((a, b) => a.schoolDigger.caElementaryRank - b.schoolDigger.caElementaryRank)[0];
-      const bestNiche = [...list].sort((a, b) => a.niche.caElementaryRank - b.niche.caElementaryRank)[0];
+      const bestSD = list.filter(s => s.schoolDigger.caElementaryRank != null).sort((a, b) => a.schoolDigger.caElementaryRank - b.schoolDigger.caElementaryRank)[0];
+      const bestNiche = list.filter(s => s.niche.caElementaryRank != null).sort((a, b) => a.niche.caElementaryRank - b.niche.caElementaryRank)[0];
       const lowestRatio = [...list].sort((a, b) => a.greatSchools.studentsPerTeacher - b.greatSchools.studentsPerTeacher)[0];
       const topReview = [...list].sort((a, b) => (b.greatSchools.reviewScore ?? 0) - (a.greatSchools.reviewScore ?? 0))[0];
 
       const cards = [
-        { label: "Top SchoolDigger CA Rank", value: `#${bestSD.schoolDigger.caElementaryRank}`, sub: `${bestSD.name.replace(" Elementary School", "")} (of ${bestSD.schoolDigger.caElementaryTotal.toLocaleString()})` },
-        { label: "Top Niche CA Rank", value: `#${bestNiche.niche.caElementaryRank}`, sub: `${bestNiche.name.replace(" Elementary School", "")} (${bestNiche.niche.overallGrade})` },
+        { label: "Top SchoolDigger CA Rank", value: bestSD ? `#${bestSD.schoolDigger.caElementaryRank}` : "N/A", sub: bestSD ? `${bestSD.name.replace(" Elementary School", "")} (of ${bestSD.schoolDigger.caElementaryTotal.toLocaleString()})` : "Unranked in CA" },
+        { label: "Top Niche CA Rank", value: bestNiche ? `#${bestNiche.niche.caElementaryRank}` : "N/A", sub: bestNiche ? `${bestNiche.name.replace(" Elementary School", "")} (${bestNiche.niche.overallGrade})` : "Unranked on Niche CA list" },
         { label: "Smallest Class Ratio", value: lowestRatio.greatSchools.studentsPerTeacherLabel, sub: `${lowestRatio.name.replace(" Elementary School", "")} (${lowestRatio.greatSchools.totalStudents} students)` },
         { label: "Highest GS Review Score", value: `${topReview.greatSchools.reviewScore.toFixed(1)} / 5`, sub: `${topReview.name.replace(" Elementary School", "")} (${topReview.greatSchools.reviewCount} reviews)` }
       ];
@@ -1498,11 +1590,11 @@
             <td data-value="${gs.studentsPerTeacher}" class="tabular fw-600">${esc(gs.studentsPerTeacherLabel)}</td>
             <td data-value="${gs.reviewScore}" class="tabular"><span class="fw-600">${gs.reviewScore.toFixed(1)}</span>/5 <span class="muted">(${gs.reviewCount})</span></td>
             <td data-value="${GRADE_ORDER[ni.overallGrade] ?? 99}" class="tabular"><span class="badge ${gradeTone(ni.overallGrade)}">${esc(ni.overallGrade)}</span></td>
-            <td data-value="${ni.caElementaryRank}" class="tabular"><span class="fw-600">#${ni.caElementaryRank}</span> <span class="muted">/ ${ni.caElementaryTotal.toLocaleString()}</span></td>
+            <td data-value="${ni.caElementaryRank ?? ""}" class="tabular">${ni.caElementaryRank != null ? `<span class="fw-600">#${ni.caElementaryRank}</span> <span class="muted">/ ${ni.caElementaryTotal.toLocaleString()}</span>` : `<span class="badge badge-tone-muted" title="${esc(ni.caRankNote || "Not listed in Niche CA Elementary rank")}">N/A</span>`}</td>
             <td data-value="${ni.readingProficiencyPct}" class="tabular"><div class="mini-bar-wrap"><span class="fw-600" style="width:2.2rem;">${ni.readingProficiencyPct}%</span><span class="mini-bar-track"><span class="mini-bar-fill" style="width:${ni.readingProficiencyPct}%;background:var(--chart-1)"></span></span></div></td>
             <td data-value="${ni.mathProficiencyPct}" class="tabular"><div class="mini-bar-wrap"><span class="fw-600" style="width:2.2rem;">${ni.mathProficiencyPct}%</span><span class="mini-bar-track"><span class="mini-bar-fill" style="width:${ni.mathProficiencyPct}%;background:var(--chart-2)"></span></span></div></td>
             <td data-value="${ni.reviewCount > 0 ? ni.reviewScore : ""}" class="tabular">${niRevText}</td>
-            <td data-value="${sd.caElementaryRank}" class="tabular"><div><span class="fw-600">#${sd.caElementaryRank}</span> <span class="muted">/ ${sd.caElementaryTotal.toLocaleString()}</span></div><div class="text-xs muted">${sd.stars}★ · ${sd.percentile}%ile</div></td>
+            <td data-value="${sd.caElementaryRank ?? ""}" class="tabular">${sd.caElementaryRank != null ? `<div><span class="fw-600">#${sd.caElementaryRank}</span> <span class="muted">/ ${sd.caElementaryTotal.toLocaleString()}</span></div><div class="text-xs muted">${sd.stars}★ · ${sd.percentile}%ile</div>` : `<span class="badge badge-tone-muted">N/A</span>`}</td>
             <td>
               <div style="display:flex;flex-wrap:wrap;align-items:center;gap:0.4rem;">
                 <a href="${esc(gs.url)}" target="_blank" rel="noopener noreferrer">GS</a>
@@ -1715,8 +1807,8 @@
         </svg>
       `;
 
-      const rankSorted = [...list].sort((a, b) => a.schoolDigger.caElementaryRank - b.schoolDigger.caElementaryRank);
-      const maxRank = Math.max(1050, ...rankSorted.map(s => Math.max(s.niche.caElementaryRank, s.schoolDigger.caElementaryRank))) + 60;
+      const rankSorted = [...list].sort((a, b) => (a.schoolDigger.caElementaryRank ?? 999999) - (b.schoolDigger.caElementaryRank ?? 999999));
+      const maxRank = Math.max(1050, ...rankSorted.map(s => Math.max(s.niche.caElementaryRank ?? 0, s.schoolDigger.caElementaryRank ?? 0))) + 60;
       const rankH = rankSorted.length * 46 + 24;
       const rankSvg = `
         <svg viewBox="0 0 560 ${rankH}" style="width:100%;height:auto;" role="img" aria-label="California public elementary school rankings on Niche and SchoolDigger">
@@ -1724,18 +1816,16 @@
             const y = 14 + i * 46;
             const sdRank = s.schoolDigger.caElementaryRank;
             const niRank = s.niche.caElementaryRank;
-            const sdW = Math.max(18, ((maxRank - sdRank) / maxRank) * 310);
-            const niW = Math.max(18, ((maxRank - niRank) / maxRank) * 310);
+            const sdW = sdRank != null ? Math.max(18, ((maxRank - sdRank) / maxRank) * 310) : 0;
+            const niW = niRank != null ? Math.max(18, ((maxRank - niRank) / maxRank) * 310) : 0;
             return `
               <g transform="translate(0,${y})">
                 <text x="0" y="13" fill="var(--foreground)" font-size="12" font-weight="600">${esc(shortName(s))}</text>
                 <text x="0" y="28" fill="var(--muted-foreground)" font-size="11">${esc(s.districtShort)}</text>
                 <rect x="135" y="3" width="310" height="10" rx="5" fill="var(--secondary)"/>
-                <rect x="135" y="3" width="${sdW}" height="10" rx="5" fill="var(--chart-3)"/>
-                <text x="${142 + sdW}" y="12" fill="var(--foreground)" font-size="11" font-weight="600">SD #${sdRank}</text>
+                ${sdRank != null ? `<rect x="135" y="3" width="${sdW}" height="10" rx="5" fill="var(--chart-3)"/><text x="${142 + sdW}" y="12" fill="var(--foreground)" font-size="11" font-weight="600">SD #${sdRank}</text>` : `<text x="142" y="12" fill="var(--muted-foreground)" font-size="11">SD N/A</text>`}
                 <rect x="135" y="18" width="310" height="10" rx="5" fill="var(--secondary)"/>
-                <rect x="135" y="18" width="${niW}" height="10" rx="5" fill="var(--chart-4)"/>
-                <text x="${142 + niW}" y="27" fill="var(--foreground)" font-size="11" font-weight="600">Niche #${niRank}</text>
+                ${niRank != null ? `<rect x="135" y="18" width="${niW}" height="10" rx="5" fill="var(--chart-4)"/><text x="${142 + niW}" y="27" fill="var(--foreground)" font-size="11" font-weight="600">Niche #${niRank}</text>` : `<text x="142" y="27" fill="var(--muted-foreground)" font-size="11">Niche N/A</text>`}
               </g>
             `;
           }).join("")}
@@ -1976,11 +2066,11 @@
         { label: "Students per Teacher", num: s => s.greatSchools.studentsPerTeacher, dir: "min", get: s => s.greatSchools.studentsPerTeacherLabel },
         { label: "GS Review Score", num: s => s.greatSchools.reviewScore, dir: "max", get: s => `${s.greatSchools.reviewScore.toFixed(1)}/5 (${s.greatSchools.reviewCount} reviews)` },
         { label: "Niche Overall Grade", num: s => GRADE_ORDER[s.niche.overallGrade], dir: "min", get: s => s.niche.overallGrade },
-        { label: "Niche CA Elementary Rank", num: s => s.niche.caElementaryRank, dir: "min", get: s => `#${s.niche.caElementaryRank} of ${s.niche.caElementaryTotal.toLocaleString()}` },
+        { label: "Niche CA Elementary Rank", num: s => s.niche.caElementaryRank, dir: "min", get: s => s.niche.caElementaryRank != null ? `#${s.niche.caElementaryRank} of ${s.niche.caElementaryTotal.toLocaleString()}` : (s.niche.caRankNote || "N/A (unranked)") },
         { label: "Niche Reading Proficient", num: s => s.niche.readingProficiencyPct, dir: "max", get: s => `${s.niche.readingProficiencyPct}%` },
         { label: "Niche Math Proficient", num: s => s.niche.mathProficiencyPct, dir: "max", get: s => `${s.niche.mathProficiencyPct}%` },
         { label: "Niche Reviews", num: s => s.niche.reviewCount > 0 ? s.niche.reviewScore : null, dir: "max", get: s => s.niche.reviewCount > 0 ? `${s.niche.reviewScore.toFixed(1)}/5 (${s.niche.reviewCount})` : "0 reviews" },
-        { label: "SchoolDigger CA Rank", num: s => s.schoolDigger.caElementaryRank, dir: "min", get: s => `#${s.schoolDigger.caElementaryRank} of ${s.schoolDigger.caElementaryTotal.toLocaleString()} (${s.schoolDigger.percentile}%ile)` },
+        { label: "SchoolDigger CA Rank", num: s => s.schoolDigger.caElementaryRank, dir: "min", get: s => s.schoolDigger.caElementaryRank != null ? `#${s.schoolDigger.caElementaryRank} of ${s.schoolDigger.caElementaryTotal.toLocaleString()} (${s.schoolDigger.percentile}%ile)` : "N/A" },
         { label: "Notable Positives", get: s => s.reviews.positives.map(p => `• ${p.theme} (${p.recency})`).join("<br>"), html: true },
         { label: "Notable Negatives", get: s => s.reviews.negatives.map(n => `• ${n.theme} (${n.recency})`).join("<br>"), html: true },
         { label: "Canonical Links", get: s => `<a href="${esc(s.greatSchools.url)}" target="_blank" rel="noopener noreferrer">GreatSchools</a> · <a href="${esc(s.niche.url)}" target="_blank" rel="noopener noreferrer">Niche</a> · <a href="${esc(s.schoolDigger.url)}" target="_blank" rel="noopener noreferrer">SchoolDigger</a>`, html: true }

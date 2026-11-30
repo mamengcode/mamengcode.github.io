@@ -395,9 +395,36 @@
       min-inline-size: 230px;
     }
 
+    #schools-table tbody tr { cursor: pointer; }
+
     #schools-table tbody tr:hover td,
     #schools-table tbody tr:hover th {
       background: color-mix(in srgb, var(--primary) 5%, var(--card));
+    }
+
+    #schools-table tbody tr[data-selected="true"] td,
+    #schools-table tbody tr[data-selected="true"] th {
+      background: color-mix(in srgb, var(--primary) 11%, var(--card));
+    }
+
+    #schools-table tbody tr[data-selected="true"] th {
+      box-shadow: inset 3px 0 0 var(--primary);
+    }
+
+    #schools-table tbody tr[data-selected="true"]:hover td,
+    #schools-table tbody tr[data-selected="true"]:hover th {
+      background: color-mix(in srgb, var(--primary) 15%, var(--card));
+    }
+
+    .row-select-btn {
+      background: transparent;
+      border: none;
+      padding: 0;
+      margin: 0;
+      font: inherit;
+      color: inherit;
+      text-align: left;
+      cursor: pointer;
     }
 
     #schools-table tbody tr[hidden] { display: none; }
@@ -543,10 +570,10 @@
         <div>
           <div class="title-row">
             <h1>Mountain View &amp; Sunnyvale Area Elementary Schools</h1>
-            <span class="badge badge-tone-primary">7 Schools</span>
+            <span id="school-count-badge" class="badge badge-tone-primary"></span>
           </div>
           <p class="subtitle">
-            Compiled 2026-11-30 from live <strong>GreatSchools</strong> (2026), <strong>Niche</strong> (2027 rankings / 2024–25 SBAC), and <strong>SchoolDigger</strong> (2026 rankings / 2025–26 tests).
+            Compiled <span id="compiled-date"></span> from live <strong>GreatSchools</strong> (2026), <strong>Niche</strong> (2027 rankings / 2024–25 SBAC), and <strong>SchoolDigger</strong> (2026 rankings / 2025–26 tests).
           </p>
         </div>
         <div>
@@ -560,14 +587,7 @@
       </div>
 
       <div class="controls-bar">
-        <div class="pill-group" role="group" aria-label="Filter by school district">
-          <span class="text-xs fw-600 muted">District:</span>
-          <button type="button" data-district="ALL" aria-pressed="true" class="district-pill pill badge-tone-primary">All (7)</button>
-          <button type="button" data-district="SSD" aria-pressed="false" class="district-pill pill badge-tone-muted">SSD · Sunnyvale (2)</button>
-          <button type="button" data-district="CUSD" aria-pressed="false" class="district-pill pill badge-tone-muted">CUSD · Cupertino Union (1)</button>
-          <button type="button" data-district="LASD" aria-pressed="false" class="district-pill pill badge-tone-muted">LASD · Los Altos (2)</button>
-          <button type="button" data-district="MVWSD" aria-pressed="false" class="district-pill pill badge-tone-muted">MVWSD · Mountain View (2)</button>
-        </div>
+        <div id="district-filters" class="pill-group" role="group" aria-label="Filter by school district"></div>
 
         <div class="search-wrap">
           <label for="school-search" class="sr-only-live">Search schools</label>
@@ -590,7 +610,7 @@
       <div role="tabpanel" aria-labelledby="tab-overview" tabindex="0">
         <div class="panel-inner">
           <div class="table-note-row">
-            <span>Click any column header to sort. <strong>N/A</strong> values always remain at the bottom.</span>
+            <span>Click any row to view its Review Highlights below · Click column headers to sort. <strong>N/A</strong> values always remain at the bottom.</span>
             <span>GreatSchools 2026 pages omit the Equity sub-score (marked <code>N/A</code>).</span>
           </div>
 
@@ -615,7 +635,7 @@
                   <th scope="col" data-type="number"><button type="button" commandfor="schools-table" command="--sort" aria-description="Sortable"><span>Niche Math %</span><svg class="sort-icon" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M3 7.5 6 4.5l3 3" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button></th>
                   <th scope="col" data-type="number"><button type="button" commandfor="schools-table" command="--sort" aria-description="Sortable"><span>Niche Reviews</span><svg class="sort-icon" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M3 7.5 6 4.5l3 3" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button></th>
                   <th scope="col" data-type="number"><button type="button" commandfor="schools-table" command="--sort" aria-description="Sortable"><span>SchoolDigger CA</span><svg class="sort-icon" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M3 7.5 6 4.5l3 3" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button></th>
-                  <th scope="col">Sources &amp; Peek</th>
+                  <th scope="col">Sources</th>
                 </tr>
               </thead>
               <tbody id="schools-tbody"></tbody>
@@ -680,588 +700,700 @@
     </div>
 
     <footer>
-      <span>Note: Amy Imai Elementary was renamed from Frank L. Huff Elementary in June 2021; GreatSchools still hosts its profile under the legacy Huff URL.</span>
+      <span id="former-names-note"></span>
       <span>Data snapshots: GreatSchools 2026 · Niche 2027 (2024–25 SBAC) · SchoolDigger 2026 (2025–26 tests)</span>
     </footer>
   </div>
 
   <script>
+    /* __SCHOOLS_DATA_START__ */
     const SCHOOLS_DATA = {
-      metadata: {
-        compiledAt: "2026-11-30",
-        region: "Mountain View / Sunnyvale / Los Altos, CA",
-        sources: ["GreatSchools", "Niche", "SchoolDigger"]
+      "metadata": {
+        "compiledAt": "2026-11-30",
+        "region": "Mountain View / Sunnyvale / Los Altos, CA",
+        "sources": [
+          "GreatSchools",
+          "Niche",
+          "SchoolDigger"
+        ],
+        "notes": [
+          "Amy Imai Elementary School was formerly named Frank L. Huff Elementary School (renamed by MVWSD in June 2021). GreatSchools still hosts its profile under the legacy Frank L. Huff URL; legacy reviews are labeled clearly.",
+          "GreatSchools 2026 profile pages display Overall, Test Scores, and Student Progress sub-ratings for all 7 schools; the Equity sub-rating is not displayed on these 2026 profile pages (stored as null with explicit missingReason).",
+          "Niche uses 2027 Best Schools rankings backed by 2024–25 CA SBAC test proficiency data (out of 5,761 California public elementary schools). Four schools currently have 0 Niche reviews.",
+          "SchoolDigger uses 2026 rankings backed by 2025–2026 CAASPP/CAST data (hero rank out of 5,817 California elementary schools)."
+        ]
       },
-      schools: [
+      "schools": [
         {
-          id: "cumberland",
-          name: "Cumberland Elementary School",
-          formerName: null,
-          district: "Sunnyvale School District",
-          districtShort: "SSD",
-          city: "Sunnyvale",
-          grades: "K–5",
-          greatSchools: {
-            url: "https://www.greatschools.org/california/sunnyvale/5703-Cumberland-Elementary-School/",
-            dataYear: "2026",
-            overallRating: 10,
-            testScores: 10,
-            studentProgress: 10,
-            equity: null,
-            equityMissingReason: "Not displayed on GreatSchools 2026 profile page",
-            totalStudents: 586,
-            studentsPerTeacher: 24,
-            studentsPerTeacherLabel: "24:1",
-            reviewScore: 4.5,
-            reviewCount: 17
+          "id": "cumberland",
+          "name": "Cumberland Elementary School",
+          "formerName": null,
+          "district": "Sunnyvale School District",
+          "districtShort": "SSD",
+          "city": "Sunnyvale",
+          "grades": "K–5",
+          "greatSchools": {
+            "url": "https://www.greatschools.org/california/sunnyvale/5703-Cumberland-Elementary-School/",
+            "dataYear": "2026",
+            "overallRating": 10,
+            "testScores": 10,
+            "studentProgress": 10,
+            "equity": null,
+            "equityMissingReason": "Not displayed on GreatSchools 2026 profile page",
+            "totalStudents": 586,
+            "studentsPerTeacher": 24,
+            "studentsPerTeacherLabel": "24:1",
+            "reviewScore": 4.5,
+            "reviewCount": 17
           },
-          niche: {
-            url: "https://www.niche.com/k12/cumberland-elementary-school-sunnyvale-ca/",
-            dataYear: "2027 (2024–25 SBAC)",
-            overallGrade: "A",
-            caElementaryRank: 756,
-            caElementaryTotal: 5761,
-            readingProficiencyPct: 80,
-            mathProficiencyPct: 80,
-            reviewScore: 3.8,
-            reviewCount: 4
+          "niche": {
+            "url": "https://www.niche.com/k12/cumberland-elementary-school-sunnyvale-ca/",
+            "dataYear": "2027 (2024–25 SBAC)",
+            "overallGrade": "A",
+            "caElementaryRank": 756,
+            "caElementaryTotal": 5761,
+            "readingProficiencyPct": 80,
+            "mathProficiencyPct": 80,
+            "reviewScore": 3.8,
+            "reviewCount": 4
           },
-          schoolDigger: {
-            url: "https://www.schooldigger.com/go/CA/schools/3846006459/school.aspx",
-            dataYear: "2026 (2025–26 tests)",
-            caElementaryRank: 316,
-            caElementaryTotal: 5817,
-            stars: 5,
-            percentile: 95
+          "schoolDigger": {
+            "url": "https://www.schooldigger.com/go/CA/schools/3846006459/school.aspx",
+            "dataYear": "2026 (2025–26 tests)",
+            "caElementaryRank": 316,
+            "caElementaryTotal": 5817,
+            "stars": 5,
+            "percentile": 95
           },
-          reviews: {
-            recencySummary: "2012–2024 (most feedback from 2020–2024)",
-            positives: [
+          "reviews": {
+            "recencySummary": "2012–2024 (most feedback from 2020–2024)",
+            "positives": [
               {
-                theme: "Active PTA & rich enrichment programs",
-                detail: "Parents and alumni consistently highlight a very engaged PTA funding art, music, drama, dance, language, fitness, and community events.",
-                tags: ["Community", "Programs"],
-                source: "Both",
-                recency: "2020–2024"
+                "theme": "Active PTA & rich enrichment programs",
+                "detail": "Parents and alumni consistently highlight a very engaged PTA funding art, music, drama, dance, language, fitness, and community events.",
+                "tags": [
+                  "Community",
+                  "Programs"
+                ],
+                "source": "Both",
+                "recency": "2020–2024"
               },
               {
-                theme: "Supportive, character-focused teachers & staff",
-                detail: "Reviews praise caring teachers and staff who emphasize respect, responsibility, leadership, and social-emotional growth beyond pure test prep.",
-                tags: ["Teachers", "Community"],
-                source: "Both",
-                recency: "2020–2024"
+                "theme": "Supportive, character-focused teachers & staff",
+                "detail": "Reviews praise caring teachers and staff who emphasize respect, responsibility, leadership, and social-emotional growth beyond pure test prep.",
+                "tags": [
+                  "Teachers",
+                  "Community"
+                ],
+                "source": "Both",
+                "recency": "2020–2024"
               }
             ],
-            negatives: [
+            "negatives": [
               {
-                theme: "Perceived drop in homework & academic rigor",
-                detail: "Several 2023–2024 reviews on both platforms say the school minimizes homework/testing, teaches to the middle, and relies on outside tutoring for high achievers.",
-                tags: ["Academics"],
-                source: "Both",
-                recency: "2023–2024"
+                "theme": "Perceived drop in homework & academic rigor",
+                "detail": "Several 2023–2024 reviews on both platforms say the school minimizes homework/testing, teaches to the middle, and relies on outside tutoring for high achievers.",
+                "tags": [
+                  "Academics"
+                ],
+                "source": "Both",
+                "recency": "2023–2024"
               },
               {
-                theme: "Principal responsiveness & bullying/safety handling",
-                detail: "Recent 2024 critiques describe principal communication as cold/unresponsive and allege weak follow-through on bullying/safety complaints; one 2021 Niche review flagged bathroom hygiene.",
-                tags: ["Admin", "Facilities"],
-                source: "Both",
-                recency: "2021–2024"
+                "theme": "Principal responsiveness & bullying/safety handling",
+                "detail": "Recent 2024 critiques describe principal communication as cold/unresponsive and allege weak follow-through on bullying/safety complaints; one 2021 Niche review flagged bathroom hygiene.",
+                "tags": [
+                  "Admin",
+                  "Facilities"
+                ],
+                "source": "Both",
+                "recency": "2021–2024"
               }
             ]
           }
         },
         {
-          id: "cherry-chase",
-          name: "Cherry Chase Elementary School",
-          formerName: null,
-          district: "Sunnyvale School District",
-          districtShort: "SSD",
-          city: "Sunnyvale",
-          grades: "K–5",
-          greatSchools: {
-            url: "https://www.greatschools.org/california/sunnyvale/5701-Cherry-Chase-Elementary-School/",
-            dataYear: "2026",
-            overallRating: 10,
-            testScores: 10,
-            studentProgress: 10,
-            equity: null,
-            equityMissingReason: "Not displayed on GreatSchools 2026 profile page",
-            totalStudents: 622,
-            studentsPerTeacher: 22,
-            studentsPerTeacherLabel: "22:1",
-            reviewScore: 3.4,
-            reviewCount: 28
+          "id": "cherry-chase",
+          "name": "Cherry Chase Elementary School",
+          "formerName": null,
+          "district": "Sunnyvale School District",
+          "districtShort": "SSD",
+          "city": "Sunnyvale",
+          "grades": "K–5",
+          "greatSchools": {
+            "url": "https://www.greatschools.org/california/sunnyvale/5701-Cherry-Chase-Elementary-School/",
+            "dataYear": "2026",
+            "overallRating": 10,
+            "testScores": 10,
+            "studentProgress": 10,
+            "equity": null,
+            "equityMissingReason": "Not displayed on GreatSchools 2026 profile page",
+            "totalStudents": 622,
+            "studentsPerTeacher": 22,
+            "studentsPerTeacherLabel": "22:1",
+            "reviewScore": 3.4,
+            "reviewCount": 28
           },
-          niche: {
-            url: "https://www.niche.com/k12/cherry-chase-elementary-school-sunnyvale-ca/",
-            dataYear: "2027 (2024–25 SBAC)",
-            overallGrade: "A",
-            caElementaryRank: 761,
-            caElementaryTotal: 5761,
-            readingProficiencyPct: 87,
-            mathProficiencyPct: 84,
-            reviewScore: 3.3,
-            reviewCount: 3
+          "niche": {
+            "url": "https://www.niche.com/k12/cherry-chase-elementary-school-sunnyvale-ca/",
+            "dataYear": "2027 (2024–25 SBAC)",
+            "overallGrade": "A",
+            "caElementaryRank": 761,
+            "caElementaryTotal": 5761,
+            "readingProficiencyPct": 87,
+            "mathProficiencyPct": 84,
+            "reviewScore": 3.3,
+            "reviewCount": 3
           },
-          schoolDigger: {
-            url: "https://www.schooldigger.com/go/CA/schools/3846006458/school.aspx",
-            dataYear: "2026 (2025–26 tests)",
-            caElementaryRank: 63,
-            caElementaryTotal: 5817,
-            stars: 5,
-            percentile: 99
+          "schoolDigger": {
+            "url": "https://www.schooldigger.com/go/CA/schools/3846006458/school.aspx",
+            "dataYear": "2026 (2025–26 tests)",
+            "caElementaryRank": 63,
+            "caElementaryTotal": 5817,
+            "stars": 5,
+            "percentile": 99
           },
-          reviews: {
-            recencySummary: "2017–2026 (GreatSchools active through 2026; Niche 2018–2020)",
-            positives: [
+          "reviews": {
+            "recencySummary": "2017–2026 (GreatSchools active through 2026; Niche 2018–2020)",
+            "positives": [
               {
-                theme: "Top-tier academics & dedicated teaching staff",
-                detail: "2024–2026 parent reviews emphasize academic excellence, strong science instruction, and professional, dedicated teachers.",
-                tags: ["Academics", "Teachers"],
-                source: "Both",
-                recency: "2018–2026"
+                "theme": "Top-tier academics & dedicated teaching staff",
+                "detail": "2024–2026 parent reviews emphasize academic excellence, strong science instruction, and professional, dedicated teachers.",
+                "tags": [
+                  "Academics",
+                  "Teachers"
+                ],
+                "source": "Both",
+                "recency": "2018–2026"
               },
               {
-                theme: "Exceptionally active PTA & extracurricular clubs",
-                detail: "Families praise abundant PTA-supported programs including Strings, Band, Drama Club, Lego Robotics, and community activities.",
-                tags: ["Community", "Programs"],
-                source: "GreatSchools",
-                recency: "2024–2026"
+                "theme": "Exceptionally active PTA & extracurricular clubs",
+                "detail": "Families praise abundant PTA-supported programs including Strings, Band, Drama Club, Lego Robotics, and community activities.",
+                "tags": [
+                  "Community",
+                  "Programs"
+                ],
+                "source": "GreatSchools",
+                "recency": "2024–2026"
               },
               {
-                theme: "Recent parent notes on principal responsiveness",
-                detail: "An April 2024 GreatSchools parent specifically credited Principal Marchant for listening to parent feedback.",
-                tags: ["Admin"],
-                source: "GreatSchools",
-                recency: "2024"
+                "theme": "Recent parent notes on principal responsiveness",
+                "detail": "An April 2024 GreatSchools parent specifically credited Principal Marchant for listening to parent feedback.",
+                "tags": [
+                  "Admin"
+                ],
+                "source": "GreatSchools",
+                "recency": "2024"
               }
             ],
-            negatives: [
+            "negatives": [
               {
-                theme: "Special education support & teacher responsiveness gaps",
-                detail: "A well-upvoted 2024 GreatSchools review stated support for children with special needs is 'sorely lacking,' citing low teacher responsiveness and sparse progress updates.",
-                tags: ["Special Ed", "Teachers"],
-                source: "GreatSchools",
-                recency: "2024"
+                "theme": "Special education support & teacher responsiveness gaps",
+                "detail": "A well-upvoted 2024 GreatSchools review stated support for children with special needs is 'sorely lacking,' citing low teacher responsiveness and sparse progress updates.",
+                "tags": [
+                  "Special Ed",
+                  "Teachers"
+                ],
+                "source": "GreatSchools",
+                "recency": "2024"
               },
               {
-                theme: "Mixed leadership & anti-bullying complaints",
-                detail: "A 2023 GreatSchools parent alleged unaddressed bullying and poor administration, echoing 2020–2021 critiques of leadership communication during remote learning on both sites.",
-                tags: ["Admin", "Community"],
-                source: "Both",
-                recency: "2020–2023"
+                "theme": "Mixed leadership & anti-bullying complaints",
+                "detail": "A 2023 GreatSchools parent alleged unaddressed bullying and poor administration, echoing 2020–2021 critiques of leadership communication during remote learning on both sites.",
+                "tags": [
+                  "Admin",
+                  "Community"
+                ],
+                "source": "Both",
+                "recency": "2020–2023"
               },
               {
-                theme: "Hot lunch quality & teacher consistency",
-                detail: "Older Niche student feedback (2018) criticized cafeteria hot lunches and noted uneven strictness across classrooms.",
-                tags: ["Facilities", "Teachers"],
-                source: "Niche",
-                recency: "2018"
+                "theme": "Hot lunch quality & teacher consistency",
+                "detail": "Older Niche student feedback (2018) criticized cafeteria hot lunches and noted uneven strictness across classrooms.",
+                "tags": [
+                  "Facilities",
+                  "Teachers"
+                ],
+                "source": "Niche",
+                "recency": "2018"
               }
             ]
           }
         },
         {
-          id: "west-valley",
-          name: "West Valley Elementary School",
-          formerName: null,
-          district: "Cupertino Union School District",
-          districtShort: "CUSD",
-          city: "Sunnyvale",
-          grades: "K–5",
-          greatSchools: {
-            url: "https://www.greatschools.org/california/sunnyvale/5451-West-Valley-Elementary-School/",
-            dataYear: "2026",
-            overallRating: 10,
-            testScores: 10,
-            studentProgress: 10,
-            equity: null,
-            equityMissingReason: "Not displayed on GreatSchools 2026 profile page",
-            totalStudents: 422,
-            studentsPerTeacher: 24,
-            studentsPerTeacherLabel: "24:1",
-            reviewScore: 3.3,
-            reviewCount: 18
+          "id": "west-valley",
+          "name": "West Valley Elementary School",
+          "formerName": null,
+          "district": "Cupertino Union School District",
+          "districtShort": "CUSD",
+          "city": "Sunnyvale",
+          "grades": "K–5",
+          "greatSchools": {
+            "url": "https://www.greatschools.org/california/sunnyvale/5451-West-Valley-Elementary-School/",
+            "dataYear": "2026",
+            "overallRating": 10,
+            "testScores": 10,
+            "studentProgress": 10,
+            "equity": null,
+            "equityMissingReason": "Not displayed on GreatSchools 2026 profile page",
+            "totalStudents": 422,
+            "studentsPerTeacher": 24,
+            "studentsPerTeacherLabel": "24:1",
+            "reviewScore": 3.3,
+            "reviewCount": 18
           },
-          niche: {
-            url: "https://www.niche.com/k12/west-valley-elementary-school-sunnyvale-ca/",
-            dataYear: "2027 (2024–25 SBAC)",
-            overallGrade: "A-",
-            caElementaryRank: 988,
-            caElementaryTotal: 5761,
-            readingProficiencyPct: 79,
-            mathProficiencyPct: 83,
-            reviewScore: null,
-            reviewCount: 0
+          "niche": {
+            "url": "https://www.niche.com/k12/west-valley-elementary-school-sunnyvale-ca/",
+            "dataYear": "2027 (2024–25 SBAC)",
+            "overallGrade": "A-",
+            "caElementaryRank": 988,
+            "caElementaryTotal": 5761,
+            "readingProficiencyPct": 79,
+            "mathProficiencyPct": 83,
+            "reviewScore": null,
+            "reviewCount": 0
           },
-          schoolDigger: {
-            url: "https://www.schooldigger.com/go/CA/schools/1029001154/school.aspx",
-            dataYear: "2026 (2025–26 tests)",
-            caElementaryRank: 562,
-            caElementaryTotal: 5817,
-            stars: 5,
-            percentile: 90
+          "schoolDigger": {
+            "url": "https://www.schooldigger.com/go/CA/schools/1029001154/school.aspx",
+            "dataYear": "2026 (2025–26 tests)",
+            "caElementaryRank": 562,
+            "caElementaryTotal": 5817,
+            "stars": 5,
+            "percentile": 90
           },
-          reviews: {
-            recencySummary: "2018–2026 (GreatSchools only; 0 Niche reviews)",
-            positives: [
+          "reviews": {
+            "recencySummary": "2018–2026 (GreatSchools only; 0 Niche reviews)",
+            "positives": [
               {
-                theme: "Caring, experienced teachers & high-achieving peers",
-                detail: "2023–2026 reviews praise organized, approachable teachers who go out of their way for students (even attending students' outside games) alongside high-achieving classmates.",
-                tags: ["Teachers", "Academics"],
-                source: "GreatSchools",
-                recency: "2023–2026"
+                "theme": "Caring, experienced teachers & high-achieving peers",
+                "detail": "2023–2026 reviews praise organized, approachable teachers who go out of their way for students (even attending students' outside games) alongside high-achieving classmates.",
+                "tags": [
+                  "Teachers",
+                  "Academics"
+                ],
+                "source": "GreatSchools",
+                "recency": "2023–2026"
               },
               {
-                theme: "Spacious campus, SEL focus & active PTO",
-                detail: "Parents value spacious classrooms, social-emotional learning emphasis, and an active PTO community.",
-                tags: ["Facilities", "Community", "Programs"],
-                source: "GreatSchools",
-                recency: "2023"
+                "theme": "Spacious campus, SEL focus & active PTO",
+                "detail": "Parents value spacious classrooms, social-emotional learning emphasis, and an active PTO community.",
+                "tags": [
+                  "Facilities",
+                  "Community",
+                  "Programs"
+                ],
+                "source": "GreatSchools",
+                "recency": "2023"
               }
             ],
-            negatives: [
+            "negatives": [
               {
-                theme: "Test scores seen as driven by outside tutoring",
-                detail: "A heavily upvoted 2023 GreatSchools review argued high scores reflect parent-funded tutoring (Kumon/RSM) rather than school-driven rigor.",
-                tags: ["Academics"],
-                source: "GreatSchools",
-                recency: "2023"
+                "theme": "Test scores seen as driven by outside tutoring",
+                "detail": "A heavily upvoted 2023 GreatSchools review argued high scores reflect parent-funded tutoring (Kumon/RSM) rather than school-driven rigor.",
+                "tags": [
+                  "Academics"
+                ],
+                "source": "GreatSchools",
+                "recency": "2023"
               },
               {
-                theme: "Principal accessibility & classroom-to-classroom variance",
-                detail: "Reviews (2022–2025) mention wishing the principal visited classrooms more, feeling admin is only visible for fundraising, and sharp contrasts between strict vs. warm Kindergarten teachers.",
-                tags: ["Admin", "Teachers"],
-                source: "GreatSchools",
-                recency: "2022–2025"
+                "theme": "Principal accessibility & classroom-to-classroom variance",
+                "detail": "Reviews (2022–2025) mention wishing the principal visited classrooms more, feeling admin is only visible for fundraising, and sharp contrasts between strict vs. warm Kindergarten teachers.",
+                "tags": [
+                  "Admin",
+                  "Teachers"
+                ],
+                "source": "GreatSchools",
+                "recency": "2022–2025"
               },
               {
-                theme: "Historical bullying & inclusion concerns",
-                detail: "Older 2018–2019 reviews raised concerns over unaddressed bullying and language-barrier exclusion.",
-                tags: ["Community", "Diversity"],
-                source: "GreatSchools",
-                recency: "2018–2019"
+                "theme": "Historical bullying & inclusion concerns",
+                "detail": "Older 2018–2019 reviews raised concerns over unaddressed bullying and language-barrier exclusion.",
+                "tags": [
+                  "Community",
+                  "Diversity"
+                ],
+                "source": "GreatSchools",
+                "recency": "2018–2019"
               }
             ]
           }
         },
         {
-          id: "almond",
-          name: "Almond Elementary School",
-          formerName: null,
-          district: "Los Altos School District",
-          districtShort: "LASD",
-          city: "Los Altos",
-          grades: "K–6",
-          greatSchools: {
-            url: "https://www.greatschools.org/california/los-altos/5514-Almond-Elementary-School/",
-            dataYear: "2026",
-            overallRating: 10,
-            testScores: 10,
-            studentProgress: 9,
-            equity: null,
-            equityMissingReason: "Not displayed on GreatSchools 2026 profile page",
-            totalStudents: 354,
-            studentsPerTeacher: 20,
-            studentsPerTeacherLabel: "20:1",
-            reviewScore: 3.5,
-            reviewCount: 17
+          "id": "almond",
+          "name": "Almond Elementary School",
+          "formerName": null,
+          "district": "Los Altos School District",
+          "districtShort": "LASD",
+          "city": "Los Altos",
+          "grades": "K–6",
+          "greatSchools": {
+            "url": "https://www.greatschools.org/california/los-altos/5514-Almond-Elementary-School/",
+            "dataYear": "2026",
+            "overallRating": 10,
+            "testScores": 10,
+            "studentProgress": 9,
+            "equity": null,
+            "equityMissingReason": "Not displayed on GreatSchools 2026 profile page",
+            "totalStudents": 354,
+            "studentsPerTeacher": 20,
+            "studentsPerTeacherLabel": "20:1",
+            "reviewScore": 3.5,
+            "reviewCount": 17
           },
-          niche: {
-            url: "https://www.niche.com/k12/almond-elementary-school-los-altos-ca/",
-            dataYear: "2027 (2024–25 SBAC)",
-            overallGrade: "A+",
-            caElementaryRank: 53,
-            caElementaryTotal: 5761,
-            readingProficiencyPct: 80,
-            mathProficiencyPct: 82,
-            reviewScore: 4.0,
-            reviewCount: 3
+          "niche": {
+            "url": "https://www.niche.com/k12/almond-elementary-school-los-altos-ca/",
+            "dataYear": "2027 (2024–25 SBAC)",
+            "overallGrade": "A+",
+            "caElementaryRank": 53,
+            "caElementaryTotal": 5761,
+            "readingProficiencyPct": 80,
+            "mathProficiencyPct": 82,
+            "reviewScore": 4.0,
+            "reviewCount": 3
           },
-          schoolDigger: {
-            url: "https://www.schooldigger.com/go/CA/schools/2265002782/school.aspx",
-            dataYear: "2026 (2025–26 tests)",
-            caElementaryRank: 240,
-            caElementaryTotal: 5817,
-            stars: 5,
-            percentile: 96
+          "schoolDigger": {
+            "url": "https://www.schooldigger.com/go/CA/schools/2265002782/school.aspx",
+            "dataYear": "2026 (2025–26 tests)",
+            "caElementaryRank": 240,
+            "caElementaryTotal": 5817,
+            "stars": 5,
+            "percentile": 96
           },
-          reviews: {
-            recencySummary: "2017–2026 (recent 2024–2026 updates on both sites)",
-            positives: [
+          "reviews": {
+            "recencySummary": "2017–2026 (recent 2024–2026 updates on both sites)",
+            "positives": [
               {
-                theme: "Highly dedicated teachers & responsive intervention",
-                detail: "2025–2026 reviews on both GreatSchools and Niche praise caring teachers (including 4th-grade teams and kindergarten teachers taking weekend calls) and helpful phonics reading support.",
-                tags: ["Teachers", "Academics"],
-                source: "Both",
-                recency: "2021–2026"
+                "theme": "Highly dedicated teachers & responsive intervention",
+                "detail": "2025–2026 reviews on both GreatSchools and Niche praise caring teachers (including 4th-grade teams and kindergarten teachers taking weekend calls) and helpful phonics reading support.",
+                "tags": [
+                  "Teachers",
+                  "Academics"
+                ],
+                "source": "Both",
+                "recency": "2021–2026"
               },
               {
-                theme: "Walkable community, library/playgrounds & PTA events",
-                detail: "Parents value the walkable campus, library/playgrounds, active PTA events (Family Science Night, Carnival), Project Cornerstone, and relatively strong diversity within LASD.",
-                tags: ["Community", "Facilities", "Diversity"],
-                source: "Both",
-                recency: "2018–2026"
+                "theme": "Walkable community, library/playgrounds & PTA events",
+                "detail": "Parents value the walkable campus, library/playgrounds, active PTA events (Family Science Night, Carnival), Project Cornerstone, and relatively strong diversity within LASD.",
+                "tags": [
+                  "Community",
+                  "Facilities",
+                  "Diversity"
+                ],
+                "source": "Both",
+                "recency": "2018–2026"
               }
             ],
-            negatives: [
+            "negatives": [
               {
-                theme: "TK & Kindergarten facility limitations",
-                detail: "A Nov 2024 Niche parent review advised avoiding TK and Kindergarten at Almond, citing inadequate dedicated facilities for the youngest grades.",
-                tags: ["Facilities"],
-                source: "Niche",
-                recency: "2024"
+                "theme": "TK & Kindergarten facility limitations",
+                "detail": "A Nov 2024 Niche parent review advised avoiding TK and Kindergarten at Almond, citing inadequate dedicated facilities for the youngest grades.",
+                "tags": [
+                  "Facilities"
+                ],
+                "source": "Niche",
+                "recency": "2024"
               },
               {
-                theme: "Dual-income inclusivity & learning-difference support",
-                detail: "2018 GreatSchools critiques described the volunteer culture as less welcoming to dual-income families and noted weak accommodations for learning differences and bullying.",
-                tags: ["Community", "Special Ed"],
-                source: "GreatSchools",
-                recency: "2018"
+                "theme": "Dual-income inclusivity & learning-difference support",
+                "detail": "2018 GreatSchools critiques described the volunteer culture as less welcoming to dual-income families and noted weak accommodations for learning differences and bullying.",
+                "tags": [
+                  "Community",
+                  "Special Ed"
+                ],
+                "source": "GreatSchools",
+                "recency": "2018"
               },
               {
-                theme: "Historical principal & turnover turmoil (pre-2018)",
-                detail: "2017 reviews criticized an earlier principal and teacher turnover; later 2018–2021 reviews indicate leadership improved after a principal transition.",
-                tags: ["Admin", "Teachers"],
-                source: "GreatSchools",
-                recency: "2017–2018"
+                "theme": "Historical principal & turnover turmoil (pre-2018)",
+                "detail": "2017 reviews criticized an earlier principal and teacher turnover; later 2018–2021 reviews indicate leadership improved after a principal transition.",
+                "tags": [
+                  "Admin",
+                  "Teachers"
+                ],
+                "source": "GreatSchools",
+                "recency": "2017–2018"
               }
             ]
           }
         },
         {
-          id: "benjamin-bubb",
-          name: "Benjamin Bubb Elementary School",
-          formerName: null,
-          district: "Mountain View Whisman School District",
-          districtShort: "MVWSD",
-          city: "Mountain View",
-          grades: "K–5",
-          greatSchools: {
-            url: "https://www.greatschools.org/california/mountain-view/5574-Benjamin-Bubb-Elementary-School/",
-            dataYear: "2026",
-            overallRating: 10,
-            testScores: 9,
-            studentProgress: 10,
-            equity: null,
-            equityMissingReason: "Not displayed on GreatSchools 2026 profile page",
-            totalStudents: 312,
-            studentsPerTeacher: 17,
-            studentsPerTeacherLabel: "17:1",
-            reviewScore: 4.2,
-            reviewCount: 18
+          "id": "benjamin-bubb",
+          "name": "Benjamin Bubb Elementary School",
+          "formerName": null,
+          "district": "Mountain View Whisman School District",
+          "districtShort": "MVWSD",
+          "city": "Mountain View",
+          "grades": "K–5",
+          "greatSchools": {
+            "url": "https://www.greatschools.org/california/mountain-view/5574-Benjamin-Bubb-Elementary-School/",
+            "dataYear": "2026",
+            "overallRating": 10,
+            "testScores": 9,
+            "studentProgress": 10,
+            "equity": null,
+            "equityMissingReason": "Not displayed on GreatSchools 2026 profile page",
+            "totalStudents": 312,
+            "studentsPerTeacher": 17,
+            "studentsPerTeacherLabel": "17:1",
+            "reviewScore": 4.2,
+            "reviewCount": 18
           },
-          niche: {
-            url: "https://www.niche.com/k12/benjamin-bubb-elementary-school-mountain-view-ca/",
-            dataYear: "2027 (2024–25 SBAC)",
-            overallGrade: "A",
-            caElementaryRank: 561,
-            caElementaryTotal: 5761,
-            readingProficiencyPct: 74,
-            mathProficiencyPct: 72,
-            reviewScore: null,
-            reviewCount: 0
+          "niche": {
+            "url": "https://www.niche.com/k12/benjamin-bubb-elementary-school-mountain-view-ca/",
+            "dataYear": "2027 (2024–25 SBAC)",
+            "overallGrade": "A",
+            "caElementaryRank": 561,
+            "caElementaryTotal": 5761,
+            "readingProficiencyPct": 74,
+            "mathProficiencyPct": 72,
+            "reviewScore": null,
+            "reviewCount": 0
           },
-          schoolDigger: {
-            url: "https://www.schooldigger.com/go/CA/schools/2628003922/school.aspx",
-            dataYear: "2026 (2025–26 tests)",
-            caElementaryRank: 381,
-            caElementaryTotal: 5817,
-            stars: 5,
-            percentile: 93
+          "schoolDigger": {
+            "url": "https://www.schooldigger.com/go/CA/schools/2628003922/school.aspx",
+            "dataYear": "2026 (2025–26 tests)",
+            "caElementaryRank": 381,
+            "caElementaryTotal": 5817,
+            "stars": 5,
+            "percentile": 93
           },
-          reviews: {
-            recencySummary: "2017–2025 (GreatSchools only; 0 Niche reviews)",
-            positives: [
+          "reviews": {
+            "recencySummary": "2017–2025 (GreatSchools only; 0 Niche reviews)",
+            "positives": [
               {
-                theme: "$50M modernized campus & small 17:1 ratio",
-                detail: "A Feb 2025 parent highlights clean, upgraded modern facilities, strong academic growth, and a warm environment where kids look forward to school.",
-                tags: ["Facilities", "Class Size", "Academics"],
-                source: "GreatSchools",
-                recency: "2021–2025"
+                "theme": "$50M modernized campus & small 17:1 ratio",
+                "detail": "A Feb 2025 parent highlights clean, upgraded modern facilities, strong academic growth, and a warm environment where kids look forward to school.",
+                "tags": [
+                  "Facilities",
+                  "Class Size",
+                  "Academics"
+                ],
+                "source": "GreatSchools",
+                "recency": "2021–2025"
               },
               {
-                theme: "Differentiated 'What I Need (WIN)' instruction",
-                detail: "Parents praise WIN time starting in kindergarten for tailored skill grouping alongside experienced, caring teachers and active community.",
-                tags: ["Programs", "Teachers", "Community"],
-                source: "GreatSchools",
-                recency: "2023–2025"
+                "theme": "Differentiated 'What I Need (WIN)' instruction",
+                "detail": "Parents praise WIN time starting in kindergarten for tailored skill grouping alongside experienced, caring teachers and active community.",
+                "tags": [
+                  "Programs",
+                  "Teachers",
+                  "Community"
+                ],
+                "source": "GreatSchools",
+                "recency": "2023–2025"
               }
             ],
-            negatives: [
+            "negatives": [
               {
-                theme: "Mixed reports on teaching style, homework & meals",
-                detail: "A Sept 2024 review criticized rote memorization, unengaging instruction, excessive homework, subpar school meals, and restroom cleanliness (contrasting with 2025 praise).",
-                tags: ["Academics", "Facilities"],
-                source: "GreatSchools",
-                recency: "2024"
+                "theme": "Mixed reports on teaching style, homework & meals",
+                "detail": "A Sept 2024 review criticized rote memorization, unengaging instruction, excessive homework, subpar school meals, and restroom cleanliness (contrasting with 2025 praise).",
+                "tags": [
+                  "Academics",
+                  "Facilities"
+                ],
+                "source": "GreatSchools",
+                "recency": "2024"
               },
               {
-                theme: "Bullying & special education concerns",
-                detail: "Reviews in 2019 and 2024 flagged bullying response concerns, while older 2017–2019 reviews cited slow interventions for ADHD/dyslexia/special ed.",
-                tags: ["Admin", "Special Ed"],
-                source: "GreatSchools",
-                recency: "2017–2024"
+                "theme": "Bullying & special education concerns",
+                "detail": "Reviews in 2019 and 2024 flagged bullying response concerns, while older 2017–2019 reviews cited slow interventions for ADHD/dyslexia/special ed.",
+                "tags": [
+                  "Admin",
+                  "Special Ed"
+                ],
+                "source": "GreatSchools",
+                "recency": "2017–2024"
               }
             ]
           }
         },
         {
-          id: "santa-rita",
-          name: "Santa Rita Elementary School",
-          formerName: null,
-          district: "Los Altos School District",
-          districtShort: "LASD",
-          city: "Los Altos",
-          grades: "K–6",
-          greatSchools: {
-            url: "https://www.greatschools.org/california/los-altos/5520-Santa-Rita-Elementary-School/",
-            dataYear: "2026",
-            overallRating: 10,
-            testScores: 10,
-            studentProgress: 10,
-            equity: null,
-            equityMissingReason: "Not displayed on GreatSchools 2026 profile page",
-            totalStudents: 326,
-            studentsPerTeacher: 17,
-            studentsPerTeacherLabel: "17:1",
-            reviewScore: 4.5,
-            reviewCount: 25
+          "id": "santa-rita",
+          "name": "Santa Rita Elementary School",
+          "formerName": null,
+          "district": "Los Altos School District",
+          "districtShort": "LASD",
+          "city": "Los Altos",
+          "grades": "K–6",
+          "greatSchools": {
+            "url": "https://www.greatschools.org/california/los-altos/5520-Santa-Rita-Elementary-School/",
+            "dataYear": "2026",
+            "overallRating": 10,
+            "testScores": 10,
+            "studentProgress": 10,
+            "equity": null,
+            "equityMissingReason": "Not displayed on GreatSchools 2026 profile page",
+            "totalStudents": 326,
+            "studentsPerTeacher": 17,
+            "studentsPerTeacherLabel": "17:1",
+            "reviewScore": 4.5,
+            "reviewCount": 25
           },
-          niche: {
-            url: "https://www.niche.com/k12/santa-rita-elementary-school-los-altos-ca/",
-            dataYear: "2027 (2024–25 SBAC)",
-            overallGrade: "A+",
-            caElementaryRank: 71,
-            caElementaryTotal: 5761,
-            readingProficiencyPct: 78,
-            mathProficiencyPct: 77,
-            reviewScore: null,
-            reviewCount: 0
+          "niche": {
+            "url": "https://www.niche.com/k12/santa-rita-elementary-school-los-altos-ca/",
+            "dataYear": "2027 (2024–25 SBAC)",
+            "overallGrade": "A+",
+            "caElementaryRank": 71,
+            "caElementaryTotal": 5761,
+            "readingProficiencyPct": 78,
+            "mathProficiencyPct": 77,
+            "reviewScore": null,
+            "reviewCount": 0
           },
-          schoolDigger: {
-            url: "https://www.schooldigger.com/go/CA/schools/2265002789/school.aspx",
-            dataYear: "2026 (2025–26 tests)",
-            caElementaryRank: 274,
-            caElementaryTotal: 5817,
-            stars: 5,
-            percentile: 95
+          "schoolDigger": {
+            "url": "https://www.schooldigger.com/go/CA/schools/2265002789/school.aspx",
+            "dataYear": "2026 (2025–26 tests)",
+            "caElementaryRank": 274,
+            "caElementaryTotal": 5817,
+            "stars": 5,
+            "percentile": 95
           },
-          reviews: {
-            recencySummary: "2019–2026 (GreatSchools only; 0 Niche reviews)",
-            positives: [
+          "reviews": {
+            "recencySummary": "2019–2026 (GreatSchools only; 0 Niche reviews)",
+            "positives": [
               {
-                theme: "Emotionally intelligent teachers & approachable principal",
-                detail: "2023–2026 reviews (including families who switched from Bullis Charter) praise caring, attentive teachers and an invested, approachable principal.",
-                tags: ["Teachers", "Admin"],
-                source: "GreatSchools",
-                recency: "2023–2026"
+                "theme": "Emotionally intelligent teachers & approachable principal",
+                "detail": "2023–2026 reviews (including families who switched from Bullis Charter) praise caring, attentive teachers and an invested, approachable principal.",
+                "tags": [
+                  "Teachers",
+                  "Admin"
+                ],
+                "source": "GreatSchools",
+                "recency": "2023–2026"
               },
               {
-                theme: "Tight-knit small-school traditions & inclusivity",
-                detail: "Families love the 17:1 ratio, active PTA events (Teddy Bear Parade, redwood campouts, 6th-grade buddies), and inclusive T-SDC special day class integration.",
-                tags: ["Community", "Programs", "Class Size"],
-                source: "GreatSchools",
-                recency: "2020–2025"
+                "theme": "Tight-knit small-school traditions & inclusivity",
+                "detail": "Families love the 17:1 ratio, active PTA events (Teddy Bear Parade, redwood campouts, 6th-grade buddies), and inclusive T-SDC special day class integration.",
+                "tags": [
+                  "Community",
+                  "Programs",
+                  "Class Size"
+                ],
+                "source": "GreatSchools",
+                "recency": "2020–2025"
               }
             ],
-            negatives: [
+            "negatives": [
               {
-                theme: "Older bullying & racial-slur handling complaints (2019–2020)",
-                detail: "Highly upvoted 2019–2020 reviews alleged teachers/principal failed to believe students or take decisive action on physical bullying and slurs (no similar complaints in 2021–2026 reviews).",
-                tags: ["Admin", "Community"],
-                source: "GreatSchools",
-                recency: "2019–2020"
+                "theme": "Older bullying & racial-slur handling complaints (2019–2020)",
+                "detail": "Highly upvoted 2019–2020 reviews alleged teachers/principal failed to believe students or take decisive action on physical bullying and slurs (no similar complaints in 2021–2026 reviews).",
+                "tags": [
+                  "Admin",
+                  "Community"
+                ],
+                "source": "GreatSchools",
+                "recency": "2019–2020"
               },
               {
-                theme: "2019 teacher turnover, substitute quality & light homework",
-                detail: "2019 reviews cited teacher turnover, weak long-term substitutes, ungraded homework packets, and heavy reliance on aides/computer drills for learning differences.",
-                tags: ["Teachers", "Academics", "Special Ed"],
-                source: "GreatSchools",
-                recency: "2019"
+                "theme": "2019 teacher turnover, substitute quality & light homework",
+                "detail": "2019 reviews cited teacher turnover, weak long-term substitutes, ungraded homework packets, and heavy reliance on aides/computer drills for learning differences.",
+                "tags": [
+                  "Teachers",
+                  "Academics",
+                  "Special Ed"
+                ],
+                "source": "GreatSchools",
+                "recency": "2019"
               }
             ]
           }
         },
         {
-          id: "amy-imai",
-          name: "Amy Imai Elementary School",
-          formerName: "Frank L. Huff Elementary School (renamed June 2021)",
-          district: "Mountain View Whisman School District",
-          districtShort: "MVWSD",
-          city: "Mountain View",
-          grades: "K–5",
-          greatSchools: {
-            url: "https://www.greatschools.org/california/mountain-view/10862-Frank-L.-Huff-Elementary-School/",
-            dataYear: "2026",
-            overallRating: 10,
-            testScores: 10,
-            studentProgress: 10,
-            equity: null,
-            equityMissingReason: "Not displayed on GreatSchools 2026 profile page",
-            totalStudents: 388,
-            studentsPerTeacher: 19,
-            studentsPerTeacherLabel: "19:1",
-            reviewScore: 3.1,
-            reviewCount: 16
+          "id": "amy-imai",
+          "name": "Amy Imai Elementary School",
+          "formerName": "Frank L. Huff Elementary School (renamed June 2021)",
+          "district": "Mountain View Whisman School District",
+          "districtShort": "MVWSD",
+          "city": "Mountain View",
+          "grades": "K–5",
+          "greatSchools": {
+            "url": "https://www.greatschools.org/california/mountain-view/10862-Frank-L.-Huff-Elementary-School/",
+            "dataYear": "2026",
+            "overallRating": 10,
+            "testScores": 10,
+            "studentProgress": 10,
+            "equity": null,
+            "equityMissingReason": "Not displayed on GreatSchools 2026 profile page",
+            "totalStudents": 388,
+            "studentsPerTeacher": 19,
+            "studentsPerTeacherLabel": "19:1",
+            "reviewScore": 3.1,
+            "reviewCount": 16
           },
-          niche: {
-            url: "https://www.niche.com/k12/amy-imai-elementary-school-mountain-view-ca/",
-            dataYear: "2027 (2024–25 SBAC)",
-            overallGrade: "A",
-            caElementaryRank: 517,
-            caElementaryTotal: 5761,
-            readingProficiencyPct: 84,
-            mathProficiencyPct: 83,
-            reviewScore: null,
-            reviewCount: 0
+          "niche": {
+            "url": "https://www.niche.com/k12/amy-imai-elementary-school-mountain-view-ca/",
+            "dataYear": "2027 (2024–25 SBAC)",
+            "overallGrade": "A",
+            "caElementaryRank": 517,
+            "caElementaryTotal": 5761,
+            "readingProficiencyPct": 84,
+            "mathProficiencyPct": 83,
+            "reviewScore": null,
+            "reviewCount": 0
           },
-          schoolDigger: {
-            url: "https://www.schooldigger.com/go/CA/schools/2628007791/school.aspx",
-            dataYear: "2026 (2025–26 tests)",
-            caElementaryRank: 93,
-            caElementaryTotal: 5817,
-            stars: 5,
-            percentile: 98
+          "schoolDigger": {
+            "url": "https://www.schooldigger.com/go/CA/schools/2628007791/school.aspx",
+            "dataYear": "2026 (2025–26 tests)",
+            "caElementaryRank": 93,
+            "caElementaryTotal": 5817,
+            "stars": 5,
+            "percentile": 98
           },
-          reviews: {
-            recencySummary: "2015–2025 (GreatSchools only under legacy Huff URL; 0 Niche reviews)",
-            positives: [
+          "reviews": {
+            "recencySummary": "2015–2025 (GreatSchools only under legacy Huff URL; 0 Niche reviews)",
+            "positives": [
               {
-                theme: "High academic results & supportive recent leadership",
-                detail: "2024–2025 reviews praise polite, effective teachers, school events, and Principal Ms. Siam for keeping operations smooth and supportive.",
-                tags: ["Academics", "Teachers", "Admin"],
-                source: "GreatSchools",
-                recency: "2023–2025"
+                "theme": "High academic results & supportive recent leadership",
+                "detail": "2024–2025 reviews praise polite, effective teachers, school events, and Principal Ms. Siam for keeping operations smooth and supportive.",
+                "tags": [
+                  "Academics",
+                  "Teachers",
+                  "Admin"
+                ],
+                "source": "GreatSchools",
+                "recency": "2023–2025"
               },
               {
-                theme: "Mixed-but-present IEP support & extracurriculars",
-                detail: "A June 2025 parent highlighted a very supportive IEP team, while a 2023 review praised safe inclusion and good extracurricular options.",
-                tags: ["Special Ed", "Programs"],
-                source: "GreatSchools",
-                recency: "2023–2025"
+                "theme": "Mixed-but-present IEP support & extracurriculars",
+                "detail": "A June 2025 parent highlighted a very supportive IEP team, while a 2023 review praised safe inclusion and good extracurricular options.",
+                "tags": [
+                  "Special Ed",
+                  "Programs"
+                ],
+                "source": "GreatSchools",
+                "recency": "2023–2025"
               }
             ],
-            negatives: [
+            "negatives": [
               {
-                theme: "Polarized Special Education & learning-support experience",
-                detail: "GreatSchools' Special Ed subrating sits at 2.3/5: 2023 and July 2025 reviews report unaccommodating responses for learning challenges and difficulty getting support answers from school/district.",
-                tags: ["Special Ed", "Admin"],
-                source: "GreatSchools",
-                recency: "2023–2025"
+                "theme": "Polarized Special Education & learning-support experience",
+                "detail": "GreatSchools' Special Ed subrating sits at 2.3/5: 2023 and July 2025 reviews report unaccommodating responses for learning challenges and difficulty getting support answers from school/district.",
+                "tags": [
+                  "Special Ed",
+                  "Admin"
+                ],
+                "source": "GreatSchools",
+                "recency": "2023–2025"
               },
               {
-                theme: "Staff clique culture & socioeconomic inclusion concerns",
-                detail: "A 2023 teacher review alleged principal favoritism toward veteran staff over new teachers, and a 2023 Spanish-language review alleged socioeconomic exclusion (alongside older 2015–2021 Huff-era bullying/crowding notes).",
-                tags: ["Admin", "Diversity", "Community"],
-                source: "GreatSchools",
-                recency: "2021–2023"
+                "theme": "Staff clique culture & socioeconomic inclusion concerns",
+                "detail": "A 2023 teacher review alleged principal favoritism toward veteran staff over new teachers, and a 2023 Spanish-language review alleged socioeconomic exclusion (alongside older 2015–2021 Huff-era bullying/crowding notes).",
+                "tags": [
+                  "Admin",
+                  "Diversity",
+                  "Community"
+                ],
+                "source": "GreatSchools",
+                "recency": "2021–2023"
               }
             ]
           }
         }
       ]
     };
+    /* __SCHOOLS_DATA_END__ */
 
     const GRADE_ORDER = { "A+": 1, "A": 2, "A-": 3, "B+": 4, "B": 5, "B-": 6 };
     const state = {
@@ -1343,14 +1475,14 @@
         const gs = s.greatSchools;
         const ni = s.niche;
         const sd = s.schoolDigger;
-        const former = s.formerName ? `<div class="text-xs muted" style="font-weight:400">Formerly Frank L. Huff</div>` : "";
+        const former = s.formerName ? `<div class="text-xs muted" style="font-weight:400">Formerly ${esc(s.formerName)}</div>` : "";
         const niRevText = ni.reviewCount > 0 ? `${ni.reviewScore.toFixed(1)} / 5 <span class="muted">(${ni.reviewCount})</span>` : `<span class="muted">0 reviews</span>`;
 
         return `
           <tr data-school-id="${esc(s.id)}">
             <th scope="row" data-value="${esc(s.name)}">
               <div style="display:grid;gap:0.25rem;">
-                <div>${esc(s.name)}</div>
+                <div><button type="button" class="row-select-btn" aria-pressed="false">${esc(s.name)}</button></div>
                 ${former}
                 <div style="display:flex;flex-wrap:wrap;align-items:center;gap:0.3rem;font-weight:400;" class="text-xs">
                   <span class="badge badge-tone-primary">${esc(s.districtShort)}</span>
@@ -1376,7 +1508,6 @@
                 <a href="${esc(gs.url)}" target="_blank" rel="noopener noreferrer">GS</a>
                 <a href="${esc(ni.url)}" target="_blank" rel="noopener noreferrer">Niche</a>
                 <a href="${esc(sd.url)}" target="_blank" rel="noopener noreferrer">SD</a>
-                <button type="button" data-peek-school="${esc(s.id)}" class="btn-secondary" style="padding:0.15rem 0.45rem;">Reviews</button>
               </div>
             </td>
           </tr>
@@ -1384,32 +1515,62 @@
       }).join("");
 
       tbody.addEventListener("click", e => {
-        const btn = e.target.closest("button[data-peek-school]");
-        if (!btn) return;
-        state.selectedSchoolId = btn.dataset.peekSchool;
-        renderQuickDrawer();
-        document.getElementById("quick-review-drawer").scrollIntoView({ behavior: "smooth", block: "nearest" });
+        if (e.target.closest("a")) return;
+        const sel = window.getSelection();
+        if (sel && sel.toString().trim().length > 0) return;
+        const tr = e.target.closest("tr[data-school-id]");
+        if (!tr || tr.hidden) return;
+        selectSchool(tr.dataset.schoolId);
       });
+    }
+
+    function syncSelectedRow() {
+      const tbody = document.getElementById("schools-tbody");
+      for (const tr of tbody.rows) {
+        const selected = !tr.hidden && tr.dataset.schoolId === state.selectedSchoolId;
+        tr.dataset.selected = String(selected);
+        const btn = tr.querySelector(".row-select-btn");
+        if (btn) btn.setAttribute("aria-pressed", String(selected));
+      }
+    }
+
+    function selectSchool(schoolId) {
+      state.selectedSchoolId = schoolId;
+      syncSelectedRow();
+      renderQuickDrawer();
     }
 
     function applyTableFilters() {
       const visibleIds = new Set(getFilteredSchools().map(s => s.id));
       const tbody = document.getElementById("schools-tbody");
       let shown = 0;
+      let firstVisibleRow = null;
+      let selectedVisible = false;
       for (const tr of tbody.rows) {
         const show = visibleIds.has(tr.dataset.schoolId);
         tr.hidden = !show;
-        if (show) shown++;
+        if (show) {
+          shown++;
+          if (!firstVisibleRow) firstVisibleRow = tr;
+          if (tr.dataset.schoolId === state.selectedSchoolId) selectedVisible = true;
+        }
       }
       document.getElementById("visible-count").textContent = `Showing ${shown} of ${SCHOOLS_DATA.schools.length}`;
-      if (!visibleIds.has(state.selectedSchoolId) && visibleIds.size > 0) {
-        state.selectedSchoolId = [...visibleIds][0];
+      if (shown === 0) {
+        state.selectedSchoolId = null;
+      } else if (!selectedVisible && firstVisibleRow) {
+        state.selectedSchoolId = firstVisibleRow.dataset.schoolId;
       }
+      syncSelectedRow();
     }
 
     function renderQuickDrawer() {
       const drawer = document.getElementById("quick-review-drawer");
-      const s = schoolsById.get(state.selectedSchoolId) || SCHOOLS_DATA.schools[0];
+      const s = state.selectedSchoolId ? schoolsById.get(state.selectedSchoolId) : null;
+      if (!s) {
+        drawer.innerHTML = `<p class="text-xs muted">No schools match your current filter.</p>`;
+        return;
+      }
       const renderItems = (items, toneClass) => items.map(it => `
         <li class="review-item">
           <div style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:0.25rem;">
@@ -1754,7 +1915,7 @@
             </summary>
             <div class="details-body">
               <div style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:0.5rem;" class="text-xs muted">
-                <span>Recency: ${esc(s.reviews.recencySummary)}${s.formerName ? " · Formerly Frank L. Huff" : ""}</span>
+                <span>Recency: ${esc(s.reviews.recencySummary)}${s.formerName ? ` · Formerly ${esc(s.formerName)}` : ""}</span>
                 <span style="display:flex;gap:0.75rem;">
                   <a href="${esc(s.greatSchools.url)}" target="_blank" rel="noopener noreferrer">GreatSchools Reviews</a>
                   <a href="${esc(s.niche.url)}" target="_blank" rel="noopener noreferrer">Niche Profile</a>
@@ -1830,7 +1991,7 @@
           <thead>
             <tr>
               <th scope="col" style="width:12rem;">Metric</th>
-              ${chosen.map(s => `<th scope="col">${esc(s.name)}${s.formerName ? `<div class="muted" style="font-weight:400;">Formerly Frank L. Huff</div>` : ""}</th>`).join("")}
+              ${chosen.map(s => `<th scope="col">${esc(s.name)}${s.formerName ? `<div class="muted" style="font-weight:400;">Formerly ${esc(s.formerName)}</div>` : ""}</th>`).join("")}
             </tr>
           </thead>
           <tbody>
@@ -1952,24 +2113,55 @@
       renderReviewExplorer(filtered);
     }
 
-    setupTabs();
-    buildTableRows();
-    setupSortableTable();
-    setupReviewFilters();
-    renderCompare();
-    refreshAll();
+    function renderHeaderMeta() {
+      document.getElementById("school-count-badge").textContent = `${SCHOOLS_DATA.schools.length} Schools`;
+      document.getElementById("compiled-date").textContent = SCHOOLS_DATA.metadata?.compiledAt || "";
+      const renamed = SCHOOLS_DATA.schools.filter(s => s.formerName);
+      document.getElementById("former-names-note").textContent = renamed.length
+        ? "Rename notes: " + renamed.map(s => `${s.name} (formerly ${s.formerName})`).join("; ") + "."
+        : "";
+    }
 
-    document.querySelectorAll(".district-pill").forEach(btn => {
-      btn.addEventListener("click", () => {
+    function setupDistrictFilters() {
+      const wrap = document.getElementById("district-filters");
+      const counts = new Map();
+      const labels = new Map();
+      for (const s of SCHOOLS_DATA.schools) {
+        counts.set(s.districtShort, (counts.get(s.districtShort) || 0) + 1);
+        if (!labels.has(s.districtShort)) {
+          labels.set(s.districtShort, s.district.replace(/\s+(Elementary\s+)?(Unified\s+)?School District$/i, ""));
+        }
+      }
+      const pills = [
+        `<span class="text-xs fw-600 muted">District:</span>`,
+        `<button type="button" data-district="ALL" aria-pressed="true" class="district-pill pill badge-tone-primary">All (${SCHOOLS_DATA.schools.length})</button>`,
+        ...[...counts.entries()].map(([short, count]) =>
+          `<button type="button" data-district="${esc(short)}" aria-pressed="false" class="district-pill pill badge-tone-muted">${esc(short)} · ${esc(labels.get(short))} (${count})</button>`
+        )
+      ];
+      wrap.innerHTML = pills.join("");
+
+      wrap.addEventListener("click", e => {
+        const btn = e.target.closest(".district-pill");
+        if (!btn) return;
         state.district = btn.dataset.district;
-        document.querySelectorAll(".district-pill").forEach(p => {
+        wrap.querySelectorAll(".district-pill").forEach(p => {
           const active = p === btn;
           p.setAttribute("aria-pressed", active);
           p.className = `district-pill pill ${active ? "badge-tone-primary" : "badge-tone-muted"}`;
         });
         refreshAll();
       });
-    });
+    }
+
+    renderHeaderMeta();
+    setupDistrictFilters();
+    setupTabs();
+    buildTableRows();
+    setupSortableTable();
+    setupReviewFilters();
+    renderCompare();
+    refreshAll();
 
     document.getElementById("school-search").addEventListener("input", e => {
       state.search = e.target.value;

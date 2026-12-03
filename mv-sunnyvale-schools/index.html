@@ -320,7 +320,7 @@
 
     #schools-table {
       width: 100%;
-      min-inline-size: 1240px;
+      min-inline-size: 1380px;
       border-collapse: separate;
       border-spacing: 0;
       font-size: 0.8125rem;
@@ -618,7 +618,7 @@
 
           <div tabindex="0" role="region" aria-labelledby="schools-table-caption" class="table-wrapper">
             <table id="schools-table">
-              <caption id="schools-table-caption" class="sr-only-live">Comparison of 7 Mountain View, Sunnyvale, and Los Altos elementary schools across GreatSchools, Niche, and SchoolDigger</caption>
+              <caption id="schools-table-caption" class="sr-only-live">Comparison of Mountain View, Sunnyvale, and Los Altos elementary schools across GreatSchools, Niche, SchoolDigger, and district Open Enrollment</caption>
               <thead>
                 <tr>
                   <th scope="col" data-type="text"><button type="button" commandfor="schools-table" command="--sort" aria-description="Sortable"><span>School &amp; District</span><svg class="sort-icon" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M3 7.5 6 4.5l3 3" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button></th>
@@ -635,6 +635,7 @@
                   <th scope="col" data-type="number"><button type="button" commandfor="schools-table" command="--sort" aria-description="Sortable"><span>Niche Math %</span><svg class="sort-icon" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M3 7.5 6 4.5l3 3" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button></th>
                   <th scope="col" data-type="number"><button type="button" commandfor="schools-table" command="--sort" aria-description="Sortable"><span>Niche Reviews</span><svg class="sort-icon" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M3 7.5 6 4.5l3 3" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button></th>
                   <th scope="col" data-type="number"><button type="button" commandfor="schools-table" command="--sort" aria-description="Sortable"><span>SchoolDigger CA</span><svg class="sort-icon" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M3 7.5 6 4.5l3 3" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button></th>
+                  <th scope="col" data-type="number"><button type="button" commandfor="schools-table" command="--sort" aria-description="Sortable"><span>Open Enrollment</span><svg class="sort-icon" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M3 7.5 6 4.5l3 3" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button></th>
                   <th scope="col">Sources</th>
                 </tr>
               </thead>
@@ -709,7 +710,7 @@
     /* __SCHOOLS_DATA_START__ */
     const SCHOOLS_DATA = {
       "metadata": {
-        "compiledAt": "2026-11-30",
+        "compiledAt": "2026-12-02",
         "region": "Mountain View / Sunnyvale / Los Altos, CA",
         "sources": [
           "GreatSchools",
@@ -720,7 +721,8 @@
           "Amy Imai Elementary School was formerly named Frank L. Huff Elementary School (renamed by MVWSD in June 2021). GreatSchools still hosts its profile under the legacy Frank L. Huff URL; legacy reviews are labeled clearly.",
           "GreatSchools 2026 profile pages display Overall, Test Scores, and Student Progress sub-ratings for all 7 schools; the Equity sub-rating is not displayed on these 2026 profile pages (stored as null with explicit missingReason).",
           "Niche uses 2027 Best Schools rankings backed by 2024–25 CA SBAC test proficiency data (out of 5,761 California public elementary schools). Four schools currently have 0 Niche reviews.",
-          "SchoolDigger uses 2026 rankings backed by 2025–2026 CAASPP/CAST data (hero rank out of 5,817 California elementary schools)."
+          "SchoolDigger uses 2026 rankings backed by 2025–2026 CAASPP/CAST data (hero rank out of 5,817 California elementary schools).",
+          "District open enrollment dates verified on 2026-12-02 across SESD, CUSD, LASD, and MVWSD."
         ]
       },
       "schools": [
@@ -810,6 +812,14 @@
                 "recency": "2021–2024"
               }
             ]
+          },
+          "openEnrollment": {
+            "schoolYear": "2027–28 TBD",
+            "startDate": null,
+            "endDate": null,
+            "windowLabel": "Early Feb (TBD)",
+            "notes": "2027–28 dates not yet posted on SESD site; typically first 10 school days of Feb (2026–27 ran Feb 2–13, 2026). Impacted schools may close to Open Enrollment.",
+            "url": "https://www.sesd.org/about-usnew/departments/student-information-enrollment/open-enrollment"
           }
         },
         {
@@ -918,6 +928,14 @@
                 "recency": "2018"
               }
             ]
+          },
+          "openEnrollment": {
+            "schoolYear": "2027–28 TBD",
+            "startDate": null,
+            "endDate": null,
+            "windowLabel": "Early Feb (TBD)",
+            "notes": "2027–28 dates not yet posted on SESD site; typically first 10 school days of Feb (2026–27 ran Feb 2–13, 2026). Impacted schools may close to Open Enrollment.",
+            "url": "https://www.sesd.org/about-usnew/departments/student-information-enrollment/open-enrollment"
           }
         },
         {
@@ -1017,6 +1035,14 @@
                 "recency": "2018–2019"
               }
             ]
+          },
+          "openEnrollment": {
+            "schoolYear": "2027–28",
+            "startDate": "2027-03-22",
+            "endDate": "2027-04-02",
+            "windowLabel": "Mar 22 – Apr 2, 2027",
+            "notes": "2027–28 Attendance Area Schools Priority Open Enrollment (K–8) via ParentVUE; Alternative Schools window is earlier (Feb 1–12, 2027).",
+            "url": "https://www.cusdk8.org/departments/new-student-assignment/open-enrollment/2027-2028-open-enrollment"
           }
         },
         {
@@ -1116,6 +1142,14 @@
                 "recency": "2017–2018"
               }
             ]
+          },
+          "openEnrollment": {
+            "schoolYear": "2027–28 policy",
+            "startDate": null,
+            "endDate": null,
+            "windowLabel": "First 10 school days of Mar",
+            "notes": "Standing LASD Intradistrict Open Enrollment policy (first 10 school days of March; Priority New Student Registration is Jan 15–29, 2027).",
+            "url": "https://www.lasdschools.org/interdistrictintradistrict-transfer"
           }
         },
         {
@@ -1207,6 +1241,14 @@
                 "recency": "2017–2024"
               }
             ]
+          },
+          "openEnrollment": {
+            "schoolYear": "2027–28",
+            "startDate": "2027-01-19",
+            "endDate": "2027-02-05",
+            "windowLabel": "Jan 19 – Feb 5, 2027",
+            "notes": "2027–28 Open Enrollment window; register at neighborhood school and optionally request 1 Choice School (lottery notifications in March).",
+            "url": "https://www.mvwsd.org/services_and_requests/register_a_student"
           }
         },
         {
@@ -1298,6 +1340,14 @@
                 "recency": "2019"
               }
             ]
+          },
+          "openEnrollment": {
+            "schoolYear": "2027–28 policy",
+            "startDate": null,
+            "endDate": null,
+            "windowLabel": "First 10 school days of Mar",
+            "notes": "Standing LASD Intradistrict Open Enrollment policy (first 10 school days of March; Priority New Student Registration is Jan 15–29, 2027).",
+            "url": "https://www.lasdschools.org/interdistrictintradistrict-transfer"
           }
         },
         {
@@ -1389,6 +1439,14 @@
                 "recency": "2021–2023"
               }
             ]
+          },
+          "openEnrollment": {
+            "schoolYear": "2027–28",
+            "startDate": "2027-01-19",
+            "endDate": "2027-02-05",
+            "windowLabel": "Jan 19 – Feb 5, 2027",
+            "notes": "2027–28 Open Enrollment window; register at neighborhood school and optionally request 1 Choice School (lottery notifications in March).",
+            "url": "https://www.mvwsd.org/services_and_requests/register_a_student"
           }
         },
         {
@@ -1481,6 +1539,14 @@
                 "recency": "2018–2024"
               }
             ]
+          },
+          "openEnrollment": {
+            "schoolYear": "2027–28",
+            "startDate": "2027-03-22",
+            "endDate": "2027-04-02",
+            "windowLabel": "Mar 22 – Apr 2, 2027",
+            "notes": "2027–28 Attendance Area Schools Priority Open Enrollment (K–8) via ParentVUE; Alternative Schools window is earlier (Feb 1–12, 2027).",
+            "url": "https://www.cusdk8.org/departments/new-student-assignment/open-enrollment/2027-2028-open-enrollment"
           }
         }
       ]
@@ -1567,6 +1633,7 @@
         const gs = s.greatSchools;
         const ni = s.niche;
         const sd = s.schoolDigger;
+        const oe = s.openEnrollment;
         const former = s.formerName ? `<div class="text-xs muted" style="font-weight:400">Formerly ${esc(s.formerName)}</div>` : "";
         const niRevText = ni.reviewCount > 0 ? `${ni.reviewScore.toFixed(1)} / 5 <span class="muted">(${ni.reviewCount})</span>` : `<span class="muted">0 reviews</span>`;
 
@@ -1595,11 +1662,13 @@
             <td data-value="${ni.mathProficiencyPct}" class="tabular"><div class="mini-bar-wrap"><span class="fw-600" style="width:2.2rem;">${ni.mathProficiencyPct}%</span><span class="mini-bar-track"><span class="mini-bar-fill" style="width:${ni.mathProficiencyPct}%;background:var(--chart-2)"></span></span></div></td>
             <td data-value="${ni.reviewCount > 0 ? ni.reviewScore : ""}" class="tabular">${niRevText}</td>
             <td data-value="${sd.caElementaryRank ?? ""}" class="tabular">${sd.caElementaryRank != null ? `<div><span class="fw-600">#${sd.caElementaryRank}</span> <span class="muted">/ ${sd.caElementaryTotal.toLocaleString()}</span></div><div class="text-xs muted">${sd.stars}★ · ${sd.percentile}%ile</div>` : `<span class="badge badge-tone-muted">N/A</span>`}</td>
+            <td data-value="${oe.startDate ? oe.startDate.replaceAll("-", "") : ""}" class="tabular" title="${esc(oe.notes)}"><div class="fw-600">${esc(oe.windowLabel)}</div><div class="text-xs muted">${esc(oe.schoolYear)}</div></td>
             <td>
               <div style="display:flex;flex-wrap:wrap;align-items:center;gap:0.4rem;">
                 <a href="${esc(gs.url)}" target="_blank" rel="noopener noreferrer">GS</a>
                 <a href="${esc(ni.url)}" target="_blank" rel="noopener noreferrer">Niche</a>
                 <a href="${esc(sd.url)}" target="_blank" rel="noopener noreferrer">SD</a>
+                <a href="${esc(oe.url)}" target="_blank" rel="noopener noreferrer" title="${esc(oe.notes)}">Enroll</a>
               </div>
             </td>
           </tr>
@@ -2071,9 +2140,10 @@
         { label: "Niche Math Proficient", num: s => s.niche.mathProficiencyPct, dir: "max", get: s => `${s.niche.mathProficiencyPct}%` },
         { label: "Niche Reviews", num: s => s.niche.reviewCount > 0 ? s.niche.reviewScore : null, dir: "max", get: s => s.niche.reviewCount > 0 ? `${s.niche.reviewScore.toFixed(1)}/5 (${s.niche.reviewCount})` : "0 reviews" },
         { label: "SchoolDigger CA Rank", num: s => s.schoolDigger.caElementaryRank, dir: "min", get: s => s.schoolDigger.caElementaryRank != null ? `#${s.schoolDigger.caElementaryRank} of ${s.schoolDigger.caElementaryTotal.toLocaleString()} (${s.schoolDigger.percentile}%ile)` : "N/A" },
+        { label: "Open Enrollment", get: s => `${s.openEnrollment.windowLabel} (${s.openEnrollment.schoolYear}) — ${s.openEnrollment.notes}` },
         { label: "Notable Positives", get: s => s.reviews.positives.map(p => `• ${p.theme} (${p.recency})`).join("<br>"), html: true },
         { label: "Notable Negatives", get: s => s.reviews.negatives.map(n => `• ${n.theme} (${n.recency})`).join("<br>"), html: true },
-        { label: "Canonical Links", get: s => `<a href="${esc(s.greatSchools.url)}" target="_blank" rel="noopener noreferrer">GreatSchools</a> · <a href="${esc(s.niche.url)}" target="_blank" rel="noopener noreferrer">Niche</a> · <a href="${esc(s.schoolDigger.url)}" target="_blank" rel="noopener noreferrer">SchoolDigger</a>`, html: true }
+        { label: "Canonical Links", get: s => `<a href="${esc(s.greatSchools.url)}" target="_blank" rel="noopener noreferrer">GreatSchools</a> · <a href="${esc(s.niche.url)}" target="_blank" rel="noopener noreferrer">Niche</a> · <a href="${esc(s.schoolDigger.url)}" target="_blank" rel="noopener noreferrer">SchoolDigger</a> · <a href="${esc(s.openEnrollment.url)}" target="_blank" rel="noopener noreferrer">Open Enrollment</a>`, html: true }
       ];
 
       grid.innerHTML = `
@@ -2165,6 +2235,7 @@
         "Niche Overall Grade", "Niche CA Elementary Rank", "Niche CA Total Ranked",
         "Niche Reading Proficient (%)", "Niche Math Proficient (%)", "Niche Review Score (/5)", "Niche Review Count",
         "SchoolDigger CA Elementary Rank", "SchoolDigger CA Total Ranked", "SchoolDigger Data Year",
+        "Open Enrollment Window", "Open Enrollment School Year", "Open Enrollment URL",
         "Notable Positive Feedback (GS + Niche)", "Notable Negative Feedback (GS + Niche)",
         "GreatSchools URL", "Niche URL", "SchoolDigger URL"
       ];
@@ -2180,6 +2251,7 @@
         s.niche.overallGrade, s.niche.caElementaryRank, s.niche.caElementaryTotal,
         s.niche.readingProficiencyPct, s.niche.mathProficiencyPct, s.niche.reviewScore, s.niche.reviewCount,
         s.schoolDigger.caElementaryRank, s.schoolDigger.caElementaryTotal, s.schoolDigger.dataYear,
+        s.openEnrollment.windowLabel, s.openEnrollment.schoolYear, s.openEnrollment.url,
         fmtItems(s.reviews.positives), fmtItems(s.reviews.negatives),
         s.greatSchools.url, s.niche.url, s.schoolDigger.url
       ]);

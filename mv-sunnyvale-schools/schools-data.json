@@ -1,6 +1,6 @@
 {
   "metadata": {
-    "compiledAt": "2026-11-30",
+    "compiledAt": "2026-12-02",
     "region": "Mountain View / Sunnyvale / Los Altos, CA",
     "sources": [
       "GreatSchools",
@@ -11,7 +11,8 @@
       "Amy Imai Elementary School was formerly named Frank L. Huff Elementary School (renamed by MVWSD in June 2021). GreatSchools still hosts its profile under the legacy Frank L. Huff URL; legacy reviews are labeled clearly.",
       "GreatSchools 2026 profile pages display Overall, Test Scores, and Student Progress sub-ratings for all 7 schools; the Equity sub-rating is not displayed on these 2026 profile pages (stored as null with explicit missingReason).",
       "Niche uses 2027 Best Schools rankings backed by 2024–25 CA SBAC test proficiency data (out of 5,761 California public elementary schools). Four schools currently have 0 Niche reviews.",
-      "SchoolDigger uses 2026 rankings backed by 2025–2026 CAASPP/CAST data (hero rank out of 5,817 California elementary schools)."
+      "SchoolDigger uses 2026 rankings backed by 2025–2026 CAASPP/CAST data (hero rank out of 5,817 California elementary schools).",
+      "District open enrollment dates verified on 2026-12-02 across SESD, CUSD, LASD, and MVWSD."
     ]
   },
   "schools": [
@@ -101,6 +102,14 @@
             "recency": "2021–2024"
           }
         ]
+      },
+      "openEnrollment": {
+        "schoolYear": "2027–28 TBD",
+        "startDate": null,
+        "endDate": null,
+        "windowLabel": "Early Feb (TBD)",
+        "notes": "2027–28 dates not yet posted on SESD site; typically first 10 school days of Feb (2026–27 ran Feb 2–13, 2026). Impacted schools may close to Open Enrollment.",
+        "url": "https://www.sesd.org/about-usnew/departments/student-information-enrollment/open-enrollment"
       }
     },
     {
@@ -209,6 +218,14 @@
             "recency": "2018"
           }
         ]
+      },
+      "openEnrollment": {
+        "schoolYear": "2027–28 TBD",
+        "startDate": null,
+        "endDate": null,
+        "windowLabel": "Early Feb (TBD)",
+        "notes": "2027–28 dates not yet posted on SESD site; typically first 10 school days of Feb (2026–27 ran Feb 2–13, 2026). Impacted schools may close to Open Enrollment.",
+        "url": "https://www.sesd.org/about-usnew/departments/student-information-enrollment/open-enrollment"
       }
     },
     {
@@ -308,6 +325,14 @@
             "recency": "2018–2019"
           }
         ]
+      },
+      "openEnrollment": {
+        "schoolYear": "2027–28",
+        "startDate": "2027-03-22",
+        "endDate": "2027-04-02",
+        "windowLabel": "Mar 22 – Apr 2, 2027",
+        "notes": "2027–28 Attendance Area Schools Priority Open Enrollment (K–8) via ParentVUE; Alternative Schools window is earlier (Feb 1–12, 2027).",
+        "url": "https://www.cusdk8.org/departments/new-student-assignment/open-enrollment/2027-2028-open-enrollment"
       }
     },
     {
@@ -407,6 +432,14 @@
             "recency": "2017–2018"
           }
         ]
+      },
+      "openEnrollment": {
+        "schoolYear": "2027–28 policy",
+        "startDate": null,
+        "endDate": null,
+        "windowLabel": "First 10 school days of Mar",
+        "notes": "Standing LASD Intradistrict Open Enrollment policy (first 10 school days of March; Priority New Student Registration is Jan 15–29, 2027).",
+        "url": "https://www.lasdschools.org/interdistrictintradistrict-transfer"
       }
     },
     {
@@ -498,6 +531,14 @@
             "recency": "2017–2024"
           }
         ]
+      },
+      "openEnrollment": {
+        "schoolYear": "2027–28",
+        "startDate": "2027-01-19",
+        "endDate": "2027-02-05",
+        "windowLabel": "Jan 19 – Feb 5, 2027",
+        "notes": "2027–28 Open Enrollment window; register at neighborhood school and optionally request 1 Choice School (lottery notifications in March).",
+        "url": "https://www.mvwsd.org/services_and_requests/register_a_student"
       }
     },
     {
@@ -589,6 +630,14 @@
             "recency": "2019"
           }
         ]
+      },
+      "openEnrollment": {
+        "schoolYear": "2027–28 policy",
+        "startDate": null,
+        "endDate": null,
+        "windowLabel": "First 10 school days of Mar",
+        "notes": "Standing LASD Intradistrict Open Enrollment policy (first 10 school days of March; Priority New Student Registration is Jan 15–29, 2027).",
+        "url": "https://www.lasdschools.org/interdistrictintradistrict-transfer"
       }
     },
     {
@@ -680,6 +729,14 @@
             "recency": "2021–2023"
           }
         ]
+      },
+      "openEnrollment": {
+        "schoolYear": "2027–28",
+        "startDate": "2027-01-19",
+        "endDate": "2027-02-05",
+        "windowLabel": "Jan 19 – Feb 5, 2027",
+        "notes": "2027–28 Open Enrollment window; register at neighborhood school and optionally request 1 Choice School (lottery notifications in March).",
+        "url": "https://www.mvwsd.org/services_and_requests/register_a_student"
       }
     },
     {
@@ -772,6 +829,14 @@
             "recency": "2018–2024"
           }
         ]
+      },
+      "openEnrollment": {
+        "schoolYear": "2027–28",
+        "startDate": "2027-03-22",
+        "endDate": "2027-04-02",
+        "windowLabel": "Mar 22 – Apr 2, 2027",
+        "notes": "2027–28 Attendance Area Schools Priority Open Enrollment (K–8) via ParentVUE; Alternative Schools window is earlier (Feb 1–12, 2027).",
+        "url": "https://www.cusdk8.org/departments/new-student-assignment/open-enrollment/2027-2028-open-enrollment"
       }
     }
   ]

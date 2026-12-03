@@ -12,7 +12,7 @@
       "GreatSchools 2026 profile pages display Overall, Test Scores, and Student Progress sub-ratings for all 8 schools; the Equity sub-rating is not displayed on these 2026 profile pages (stored as null with explicit missingReason).",
       "Niche uses 2027 Best Schools rankings backed by 2024–25 CA SBAC test proficiency data (out of 5,761 California public elementary schools). Four schools currently have 0 Niche reviews.",
       "SchoolDigger uses 2026 rankings backed by 2025–2026 CAASPP/CAST data (hero rank out of 5,817 California elementary schools).",
-      "District open enrollment dates verified on 2026-12-02 across SESD, CUSD, LASD, and MVWSD."
+      "District neighborhood registration, open enrollment, and interdistrict transfer policies verified on 2026-12-02 across SESD, CUSD, LASD, and MVWSD."
     ]
   },
   "schools": [
@@ -837,6 +837,144 @@
         "windowLabel": "Mar 22 – Apr 2, 2027",
         "notes": "2027–28 Attendance Area Schools Priority Open Enrollment (K–8) via ParentVUE; Alternative Schools window is earlier (Feb 1–12, 2027).",
         "url": "https://www.cusdk8.org/departments/new-student-assignment/open-enrollment/2027-2028-open-enrollment"
+      }
+    }
+  ],
+  "districtPolicies": [
+    {
+      "districtShort": "SSD",
+      "districtName": "Sunnyvale School District (SESD)",
+      "schoolsIncluded": [
+        "Cumberland",
+        "Cherry Chase"
+      ],
+      "dataVintage": "2026–27 posted (2027–28 TBD)",
+      "neighborhoodRegistration": {
+        "windowLabel": "Feb 2 – Jun 1",
+        "schoolYear": "2026–27 (2027–28 TBD)",
+        "notificationLabel": "Overflow notified by Jun 5 (first week of June)",
+        "notes": "Priority at assigned neighborhood school through Jun 1; sibling priority + random lottery if over capacity; space-available only after Jun 1. Register before mid-Feb if also applying for Open Enrollment.",
+        "url": "https://www.sesd.org/about-usnew/departments/student-information-enrollment/new-student-registration"
+      },
+      "intradistrictOpenEnrollment": {
+        "windowLabel": "Feb 2 – Feb 13 (Early Feb TBD)",
+        "schoolYear": "2026–27 (2027–28 TBD)",
+        "notificationLabel": "Mid-April (email lottery results)",
+        "notes": "SESD residents only; home-school registration required first. Impacted schools excluded annually; post-window IntraDistrict transfers limited to San Miguel Juntos & Fairwood Explorer.",
+        "url": "https://www.sesd.org/about-usnew/departments/student-information-enrollment/open-enrollment"
+      },
+      "interdistrictTransferIn": {
+        "windowLabel": "No cutoff · Opens Jan 6, processed late May",
+        "notificationLabel": "≤14 calendar days after school starts (30 days current-year)",
+        "feasibility": "Discouraged / rare",
+        "feasibilityTone": "warning",
+        "allenBill": false,
+        "allenBillLabel": "No",
+        "notes": "Initiate at home district first. BP/AR 5117 limits approvals to extraordinary circumstances, SESD/FUHSD employees (≥20 hrs/wk), or 8th-grade/mid-year moves. District assigns school; annual 1-year renewal.",
+        "url": "https://www.sesd.org/about-usnew/departments/student-information-enrollment/interdistrict-transfers",
+        "policyUrl": "https://resources.finalsite.net/images/v1748862755/sesdorg/puvdon0ii2o4vlb4rqvh/bp5117interdistrictattendance.pdf"
+      }
+    },
+    {
+      "districtShort": "CUSD",
+      "districtName": "Cupertino Union School District",
+      "schoolsIncluded": [
+        "West Valley",
+        "Louis E. Stocklmeir"
+      ],
+      "dataVintage": "2027–28 posted",
+      "neighborhoodRegistration": {
+        "windowLabel": "Jan 4 – Feb 10, 2027",
+        "schoolYear": "2027–28",
+        "notificationLabel": "Instructions & schedule by Dec 18, 2026 (pending space)",
+        "notes": "Online Registration (OLR) opens Jan 1, 2027; ongoing after window if living in CUSD & ready to start in 2–3 days; overflow assigned separately from Open Enrollment.",
+        "url": "https://www.cusdk8.org/departments/new-student-assignment/student-registration/2027-2028-student-registration"
+      },
+      "intradistrictOpenEnrollment": {
+        "windowLabel": "Attendance Area: Mar 22 – Apr 2, 2027 · Alt Schools: Feb 1–12, 2027",
+        "schoolYear": "2027–28",
+        "notificationLabel": "Instructions by Feb 19, 2027 · 72 hrs to accept in ParentVUE",
+        "notes": "CUSD residents only; must be registered with perm ID first. Stocklmeir designated a 'large school' (2026–27) giving residents priority to transfer out to non-impacted schools.",
+        "url": "https://www.cusdk8.org/departments/new-student-assignment/open-enrollment/2027-2028-open-enrollment"
+      },
+      "interdistrictTransferIn": {
+        "windowLabel": "No cutoff · Reviewed starting May",
+        "notificationLabel": "≤14 calendar days after school starts (30 days if ≤15 days prior)",
+        "feasibility": "Not anticipated (BP/AR 5117 only)",
+        "feasibilityTone": "warning",
+        "allenBill": false,
+        "allenBillLabel": "No",
+        "notes": "Initiate at home district first. CUSD does not anticipate approvals outside CUSD/FUHSD employees, bullying/active-duty military, certified health needs, moving in by Sep 15, or moving out ≥Mar 1; 1-year renewal.",
+        "url": "https://www.cusdk8.org/departments/new-student-assignment/inter-district-transfer",
+        "policyUrl": null
+      }
+    },
+    {
+      "districtShort": "LASD",
+      "districtName": "Los Altos School District",
+      "schoolsIncluded": [
+        "Almond",
+        "Santa Rita"
+      ],
+      "dataVintage": "2027–28 Priority Reg posted",
+      "neighborhoodRegistration": {
+        "windowLabel": "Jan 15 – Jan 29, 2027",
+        "schoolYear": "2027–28",
+        "notificationLabel": "Waitlist after Jan 29 · Overflow callbacks end Oct 31",
+        "notes": "New Family Info Night Jan 14, 2027 (6:00 PM at Covington). Residency does not guarantee home school if full (BP 5116); after Jan 29 placed on space-available waitlist with sibling/program priority.",
+        "url": "https://www.lasdschools.org/general-registration-information"
+      },
+      "intradistrictOpenEnrollment": {
+        "windowLabel": "First 10 school days of March",
+        "schoolYear": "2027–28 (standing policy)",
+        "notificationLabel": "Written notice after March window · 10 school days to confirm",
+        "notes": "LASD residents only (BP/AR 5116.1); district posts schools with available space and application annually.",
+        "url": "https://www.lasdschools.org/interdistrictintradistrict-transfer"
+      },
+      "interdistrictTransferIn": {
+        "windowLabel": "Accepted year-round (no cutoff)",
+        "notificationLabel": "≤14 calendar days after school starts (30 days if ≤15 days prior)",
+        "feasibility": "No space anticipated",
+        "feasibilityTone": "warning",
+        "allenBill": false,
+        "allenBillLabel": "No (live-at-workplace ≥3 days/wk only)",
+        "notes": "LASD does not anticipate space (2026–27 notice). AR 5117 limited to bullying/military, full-time LASD or MVLA employees, or parents moving out (≥100 days or after 7th grade). No annual reapplication unless agreement specifies; Los Altos Hills PAUSD MOU treated as resident.",
+        "url": "https://www.lasdschools.org/interdistrictintradistrict-transfer",
+        "policyUrl": null
+      }
+    },
+    {
+      "districtShort": "MVWSD",
+      "districtName": "Mountain View Whisman School District",
+      "schoolsIncluded": [
+        "Benjamin Bubb",
+        "Amy Imai"
+      ],
+      "dataVintage": "2027–28 posted",
+      "neighborhoodRegistration": {
+        "windowLabel": "Jan 19 – Feb 5, 2027",
+        "schoolYear": "2027–28",
+        "notificationLabel": "Email notification in March",
+        "notes": "Register for neighborhood school (and optionally 1 Choice school) anytime in window for equal lottery priority; ongoing enrollment after window for current year; residency does not guarantee placement if overcrowded (BP 5116).",
+        "url": "https://www.mvwsd.org/services_and_requests/register_a_student"
+      },
+      "intradistrictOpenEnrollment": {
+        "windowLabel": "Jan 19 – Feb 5, 2027",
+        "schoolYear": "2027–28",
+        "notificationLabel": "March lottery email · 48 hrs to accept Choice offer",
+        "notes": "MVWSD residents only (Choice schools: Gabriela Mistral Dual Immersion, Stevenson PACT); requests outside attendance area not accepted after last day of Feb (AR 5116.1); waitlist expires Friday before Labor Day.",
+        "url": "https://www.mvwsd.org/services_and_requests/register_a_student/enrollment_f_a_qs"
+      },
+      "interdistrictTransferIn": {
+        "windowLabel": "No cutoff · Processed biweekly (16th & 30th/31st)",
+        "notificationLabel": "Mailed decision · 30-day denial appeal notice",
+        "feasibility": "Not anticipated (≥0.5 FTE employees only)",
+        "feasibilityTone": "warning",
+        "allenBill": true,
+        "allenBillLabel": "Yes (≥10 hrs/wk)",
+        "notes": "Home district releases first (2–4+ wks). MVWSD does not anticipate accepting non-resident IDTs except ≥0.5 FTE employees; annual renewal required before school starts (else automatic withdrawal). Allen Bill (AR 5111.1): residency may be granted for parent physically employed ≥10 hrs/wk in MVWSD, subject to grade-level overcrowding/cost.",
+        "url": "https://www.mvwsd.org/services_and_requests/register_a_student/interdistrict_transfers",
+        "policyUrl": null
       }
     }
   ]

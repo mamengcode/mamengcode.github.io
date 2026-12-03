@@ -144,7 +144,12 @@
       margin: 0 auto;
       padding: 1.25rem 1.5rem;
       display: grid;
+      grid-template-columns: minmax(0, 1fr);
       gap: 1.25rem;
+    }
+
+    .container > * {
+      min-width: 0;
     }
 
     .card {
@@ -152,6 +157,7 @@
       border: 1px solid var(--card-border);
       border-radius: 0.75rem;
       padding: 1rem 1.25rem;
+      min-width: 0;
     }
 
     .header-top {
@@ -217,7 +223,7 @@
       cursor: pointer;
     }
 
-    .search-wrap { display: flex; align-items: center; gap: 0.5rem; }
+    .search-wrap { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem; min-width: 0; max-width: 100%; }
     .search-input {
       width: 16rem;
       max-width: 100%;
@@ -260,6 +266,8 @@
     [role="tablist"] {
       display: flex;
       overflow-x: auto;
+      max-width: 100%;
+      min-width: 0;
       gap: 0.25rem;
       border-block-end: 1px solid var(--border);
     }
@@ -296,7 +304,13 @@
       outline-offset: 2px;
     }
 
-    .panel-inner { padding-top: 1rem; display: grid; gap: 1rem; }
+    .panel-inner {
+      padding-top: 1rem;
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      min-width: 0;
+      gap: 1rem;
+    }
 
     /* Responsive Sortable Table */
     .table-note-row {
@@ -310,6 +324,8 @@
 
     .table-wrapper {
       overflow: auto;
+      width: 100%;
+      min-width: 0;
       max-inline-size: 100%;
       max-block-size: min(560px, 72vh);
       container-type: inline-size;
@@ -320,7 +336,7 @@
 
     #schools-table {
       width: 100%;
-      min-inline-size: 1380px;
+      min-inline-size: 1260px;
       border-collapse: separate;
       border-spacing: 0;
       font-size: 0.8125rem;
@@ -479,8 +495,8 @@
     .mini-bar-track { width: 3rem; height: 0.375rem; border-radius: 9999px; background: var(--secondary); overflow: hidden; }
     .mini-bar-fill { display: block; height: 100%; }
 
-    .two-col { display: grid; grid-template-columns: 1fr; gap: 0.85rem; }
-    @media (min-width: 820px) { .two-col { grid-template-columns: 1fr 1fr; } }
+    .two-col { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0.85rem; min-width: 0; }
+    @media (min-width: 820px) { .two-col { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 
     .review-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.5rem; }
     .review-item {
@@ -551,6 +567,218 @@
     .compare-table thead tr { background: var(--secondary); }
     .compare-table tbody tr:last-child th, .compare-table tbody tr:last-child td { border-bottom: none; }
 
+    /* Clicked-Row Neighborhood Registration Strip */
+    .reg-strip {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem 0.75rem;
+      padding: 0.6rem 0.8rem;
+      border-radius: 0.5rem;
+      background: color-mix(in srgb, var(--primary) 7%, var(--background));
+      border: 1px solid color-mix(in srgb, var(--primary) 24%, var(--border));
+      font-size: 0.8125rem;
+    }
+    .reg-strip-info {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.45rem;
+    }
+
+    /* Enrollment & Transfers Tab */
+    .residency-callout {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.65rem;
+      padding: 0.75rem 0.95rem;
+      border-radius: 0.625rem;
+      background: color-mix(in srgb, var(--warning) 10%, var(--card));
+      border: 1px solid color-mix(in srgb, var(--warning) 32%, var(--border));
+      font-size: 0.8125rem;
+      line-height: 1.45;
+    }
+
+    #enrollment-panel-inner {
+      container-type: inline-size;
+    }
+
+    .enrollment-table-wrapper {
+      width: 100%;
+      min-width: 0;
+      max-block-size: none;
+    }
+
+    #enrollment-table {
+      width: 100%;
+      min-inline-size: 860px;
+      border-collapse: separate;
+      border-spacing: 0;
+      font-size: 0.8125rem;
+      --col-2: "Neighborhood Resident Registration & Notification";
+      --col-3: "Intradistrict Open Enrollment & Notification";
+      --col-4: "Outside-District Transfer (In) & Notification";
+      --col-5: "Allen Bill (10+ hrs/wk)";
+    }
+
+    #enrollment-table thead {
+      position: sticky;
+      inset-block-start: 0;
+      z-index: 3;
+      background: var(--secondary);
+    }
+
+    #enrollment-table thead th {
+      text-align: left;
+      font-weight: 600;
+      color: var(--foreground);
+      padding: 0.65rem 0.8rem;
+      border-block-end: 1px solid var(--border);
+      border-inline-end: 1px solid var(--border);
+      background: var(--secondary);
+      vertical-align: bottom;
+    }
+
+    #enrollment-table thead th:first-child {
+      position: sticky;
+      inset-inline-start: 0;
+      z-index: 4;
+    }
+
+    #enrollment-table thead th:last-child,
+    #enrollment-table tbody td:last-child {
+      border-inline-end: none;
+    }
+
+    #enrollment-table tbody th,
+    #enrollment-table tbody td {
+      padding: 0.75rem 0.8rem;
+      border-block-end: 1px solid var(--border);
+      border-inline-end: 1px solid var(--border);
+      vertical-align: top;
+      line-height: 1.45;
+    }
+
+    #enrollment-table tbody tr:last-child th,
+    #enrollment-table tbody tr:last-child td {
+      border-block-end: none;
+    }
+
+    #enrollment-table tbody th {
+      position: sticky;
+      inset-inline-start: 0;
+      z-index: 1;
+      background: var(--card);
+      text-align: left;
+      font-weight: 600;
+      min-inline-size: 190px;
+    }
+
+    #enrollment-table tbody tr:hover td,
+    #enrollment-table tbody tr:hover th {
+      background: color-mix(in srgb, var(--primary) 4%, var(--card));
+    }
+
+    .policy-cell {
+      display: grid;
+      gap: 0.25rem;
+    }
+
+    .policy-card {
+      display: grid;
+      gap: 0.65rem;
+      align-content: start;
+    }
+
+    .policy-track-list {
+      display: grid;
+      gap: 0.5rem;
+    }
+
+    .policy-track-item {
+      border: 1px solid var(--border);
+      background: var(--background);
+      border-radius: 0.5rem;
+      padding: 0.6rem 0.75rem;
+      display: grid;
+      gap: 0.25rem;
+    }
+
+    .policy-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem 0.85rem;
+      padding-top: 0.5rem;
+      border-top: 1px solid var(--border);
+      font-size: 0.75rem;
+    }
+
+    @container (width < 640px) {
+      .enrollment-table-wrapper {
+        border: none;
+        background: transparent;
+        overflow: visible;
+      }
+      #enrollment-table {
+        width: 100%;
+        min-inline-size: 0;
+        display: block;
+      }
+      #enrollment-table thead {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        overflow: hidden;
+        clip-path: inset(50%);
+        white-space: nowrap;
+      }
+      #enrollment-table tbody {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr);
+        width: 100%;
+        gap: 0.75rem;
+      }
+      #enrollment-table tbody tr {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr);
+        width: 100%;
+        min-width: 0;
+        gap: 0.55rem;
+        padding: 0.85rem;
+        border: 1px solid var(--card-border);
+        border-radius: 0.625rem;
+        background: var(--card);
+      }
+      #enrollment-table tbody th,
+      #enrollment-table tbody td {
+        position: static;
+        display: grid;
+        gap: 0.2rem;
+        padding: 0;
+        border: none;
+        min-inline-size: 0;
+        background: transparent;
+      }
+      #enrollment-table tbody th {
+        padding-bottom: 0.45rem;
+        border-bottom: 1px solid var(--border);
+      }
+      #enrollment-table tbody td::before {
+        font-size: 0.7rem;
+        font-weight: 600;
+        text-transform: uppercase;
+        letter-spacing: 0.03em;
+        color: var(--muted-foreground);
+      }
+      #enrollment-table tbody td:nth-of-type(1)::before { content: var(--col-2); }
+      #enrollment-table tbody td:nth-of-type(2)::before { content: var(--col-3); }
+      #enrollment-table tbody td:nth-of-type(3)::before { content: var(--col-4); }
+      #enrollment-table tbody td:nth-of-type(4)::before { content: var(--col-5); }
+    }
+
     footer {
       font-size: 0.75rem;
       color: var(--muted-foreground);
@@ -605,12 +833,13 @@
         <button type="button" role="tab" id="tab-charts" aria-selected="false">Visual Charts</button>
         <button type="button" role="tab" id="tab-reviews" aria-selected="false">Review Explorer</button>
         <button type="button" role="tab" id="tab-compare" aria-selected="false">Side-by-Side Compare</button>
+        <button type="button" role="tab" id="tab-enrollment" aria-selected="false">Enrollment &amp; Transfers</button>
       </div>
 
       <div role="tabpanel" aria-labelledby="tab-overview" tabindex="0">
         <div class="panel-inner">
           <div class="table-note-row">
-            <span>Click any row to view its Review Highlights below · Click column headers to sort. <strong>N/A</strong> values always remain at the bottom.</span>
+            <span>Click any row to view its <strong>Neighborhood Resident Registration</strong> &amp; Review Highlights below · Click column headers to sort. <strong>N/A</strong> values always remain at the bottom.</span>
             <span>GreatSchools 2026 pages omit the Equity sub-score (marked <code>N/A</code>).</span>
           </div>
 
@@ -618,7 +847,7 @@
 
           <div tabindex="0" role="region" aria-labelledby="schools-table-caption" class="table-wrapper">
             <table id="schools-table">
-              <caption id="schools-table-caption" class="sr-only-live">Comparison of Mountain View, Sunnyvale, and Los Altos elementary schools across GreatSchools, Niche, SchoolDigger, and district Open Enrollment</caption>
+              <caption id="schools-table-caption" class="sr-only-live">Comparison of Mountain View, Sunnyvale, and Los Altos elementary schools across GreatSchools, Niche, and SchoolDigger</caption>
               <thead>
                 <tr>
                   <th scope="col" data-type="text"><button type="button" commandfor="schools-table" command="--sort" aria-description="Sortable"><span>School &amp; District</span><svg class="sort-icon" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M3 7.5 6 4.5l3 3" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button></th>
@@ -635,7 +864,6 @@
                   <th scope="col" data-type="number"><button type="button" commandfor="schools-table" command="--sort" aria-description="Sortable"><span>Niche Math %</span><svg class="sort-icon" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M3 7.5 6 4.5l3 3" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button></th>
                   <th scope="col" data-type="number"><button type="button" commandfor="schools-table" command="--sort" aria-description="Sortable"><span>Niche Reviews</span><svg class="sort-icon" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M3 7.5 6 4.5l3 3" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button></th>
                   <th scope="col" data-type="number"><button type="button" commandfor="schools-table" command="--sort" aria-description="Sortable"><span>SchoolDigger CA</span><svg class="sort-icon" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M3 7.5 6 4.5l3 3" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button></th>
-                  <th scope="col" data-type="number"><button type="button" commandfor="schools-table" command="--sort" aria-description="Sortable"><span>Open Enrollment</span><svg class="sort-icon" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M3 7.5 6 4.5l3 3" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button></th>
                   <th scope="col">Sources</th>
                 </tr>
               </thead>
@@ -643,7 +871,7 @@
             </table>
           </div>
 
-          <section id="quick-review-drawer" aria-label="Selected school review summary" class="card" style="display:grid;gap:0.75rem;"></section>
+          <section id="quick-review-drawer" aria-label="Selected school registration and review summary" class="card" style="display:grid;gap:0.75rem;"></section>
         </div>
       </div>
 
@@ -698,6 +926,10 @@
           <div id="compare-grid" class="card" style="padding:0;overflow-x:auto;"></div>
         </div>
       </div>
+
+      <div role="tabpanel" aria-labelledby="tab-enrollment" hidden="until-found">
+        <div class="panel-inner" id="enrollment-panel-inner"></div>
+      </div>
     </div>
 
     <footer>
@@ -722,7 +954,7 @@
           "GreatSchools 2026 profile pages display Overall, Test Scores, and Student Progress sub-ratings for all 8 schools; the Equity sub-rating is not displayed on these 2026 profile pages (stored as null with explicit missingReason).",
           "Niche uses 2027 Best Schools rankings backed by 2024–25 CA SBAC test proficiency data (out of 5,761 California public elementary schools). Four schools currently have 0 Niche reviews.",
           "SchoolDigger uses 2026 rankings backed by 2025–2026 CAASPP/CAST data (hero rank out of 5,817 California elementary schools).",
-          "District open enrollment dates verified on 2026-12-02 across SESD, CUSD, LASD, and MVWSD."
+          "District neighborhood registration, open enrollment, and interdistrict transfer policies verified on 2026-12-02 across SESD, CUSD, LASD, and MVWSD."
         ]
       },
       "schools": [
@@ -1549,6 +1781,144 @@
             "url": "https://www.cusdk8.org/departments/new-student-assignment/open-enrollment/2027-2028-open-enrollment"
           }
         }
+      ],
+      "districtPolicies": [
+        {
+          "districtShort": "SSD",
+          "districtName": "Sunnyvale School District (SESD)",
+          "schoolsIncluded": [
+            "Cumberland",
+            "Cherry Chase"
+          ],
+          "dataVintage": "2026–27 posted (2027–28 TBD)",
+          "neighborhoodRegistration": {
+            "windowLabel": "Feb 2 – Jun 1",
+            "schoolYear": "2026–27 (2027–28 TBD)",
+            "notificationLabel": "Overflow notified by Jun 5 (first week of June)",
+            "notes": "Priority at assigned neighborhood school through Jun 1; sibling priority + random lottery if over capacity; space-available only after Jun 1. Register before mid-Feb if also applying for Open Enrollment.",
+            "url": "https://www.sesd.org/about-usnew/departments/student-information-enrollment/new-student-registration"
+          },
+          "intradistrictOpenEnrollment": {
+            "windowLabel": "Feb 2 – Feb 13 (Early Feb TBD)",
+            "schoolYear": "2026–27 (2027–28 TBD)",
+            "notificationLabel": "Mid-April (email lottery results)",
+            "notes": "SESD residents only; home-school registration required first. Impacted schools excluded annually; post-window IntraDistrict transfers limited to San Miguel Juntos & Fairwood Explorer.",
+            "url": "https://www.sesd.org/about-usnew/departments/student-information-enrollment/open-enrollment"
+          },
+          "interdistrictTransferIn": {
+            "windowLabel": "No cutoff · Opens Jan 6, processed late May",
+            "notificationLabel": "≤14 calendar days after school starts (30 days current-year)",
+            "feasibility": "Discouraged / rare",
+            "feasibilityTone": "warning",
+            "allenBill": false,
+            "allenBillLabel": "No",
+            "notes": "Initiate at home district first. BP/AR 5117 limits approvals to extraordinary circumstances, SESD/FUHSD employees (≥20 hrs/wk), or 8th-grade/mid-year moves. District assigns school; annual 1-year renewal.",
+            "url": "https://www.sesd.org/about-usnew/departments/student-information-enrollment/interdistrict-transfers",
+            "policyUrl": "https://resources.finalsite.net/images/v1748862755/sesdorg/puvdon0ii2o4vlb4rqvh/bp5117interdistrictattendance.pdf"
+          }
+        },
+        {
+          "districtShort": "CUSD",
+          "districtName": "Cupertino Union School District",
+          "schoolsIncluded": [
+            "West Valley",
+            "Louis E. Stocklmeir"
+          ],
+          "dataVintage": "2027–28 posted",
+          "neighborhoodRegistration": {
+            "windowLabel": "Jan 4 – Feb 10, 2027",
+            "schoolYear": "2027–28",
+            "notificationLabel": "Instructions & schedule by Dec 18, 2026 (pending space)",
+            "notes": "Online Registration (OLR) opens Jan 1, 2027; ongoing after window if living in CUSD & ready to start in 2–3 days; overflow assigned separately from Open Enrollment.",
+            "url": "https://www.cusdk8.org/departments/new-student-assignment/student-registration/2027-2028-student-registration"
+          },
+          "intradistrictOpenEnrollment": {
+            "windowLabel": "Attendance Area: Mar 22 – Apr 2, 2027 · Alt Schools: Feb 1–12, 2027",
+            "schoolYear": "2027–28",
+            "notificationLabel": "Instructions by Feb 19, 2027 · 72 hrs to accept in ParentVUE",
+            "notes": "CUSD residents only; must be registered with perm ID first. Stocklmeir designated a 'large school' (2026–27) giving residents priority to transfer out to non-impacted schools.",
+            "url": "https://www.cusdk8.org/departments/new-student-assignment/open-enrollment/2027-2028-open-enrollment"
+          },
+          "interdistrictTransferIn": {
+            "windowLabel": "No cutoff · Reviewed starting May",
+            "notificationLabel": "≤14 calendar days after school starts (30 days if ≤15 days prior)",
+            "feasibility": "Not anticipated (BP/AR 5117 only)",
+            "feasibilityTone": "warning",
+            "allenBill": false,
+            "allenBillLabel": "No",
+            "notes": "Initiate at home district first. CUSD does not anticipate approvals outside CUSD/FUHSD employees, bullying/active-duty military, certified health needs, moving in by Sep 15, or moving out ≥Mar 1; 1-year renewal.",
+            "url": "https://www.cusdk8.org/departments/new-student-assignment/inter-district-transfer",
+            "policyUrl": null
+          }
+        },
+        {
+          "districtShort": "LASD",
+          "districtName": "Los Altos School District",
+          "schoolsIncluded": [
+            "Almond",
+            "Santa Rita"
+          ],
+          "dataVintage": "2027–28 Priority Reg posted",
+          "neighborhoodRegistration": {
+            "windowLabel": "Jan 15 – Jan 29, 2027",
+            "schoolYear": "2027–28",
+            "notificationLabel": "Waitlist after Jan 29 · Overflow callbacks end Oct 31",
+            "notes": "New Family Info Night Jan 14, 2027 (6:00 PM at Covington). Residency does not guarantee home school if full (BP 5116); after Jan 29 placed on space-available waitlist with sibling/program priority.",
+            "url": "https://www.lasdschools.org/general-registration-information"
+          },
+          "intradistrictOpenEnrollment": {
+            "windowLabel": "First 10 school days of March",
+            "schoolYear": "2027–28 (standing policy)",
+            "notificationLabel": "Written notice after March window · 10 school days to confirm",
+            "notes": "LASD residents only (BP/AR 5116.1); district posts schools with available space and application annually.",
+            "url": "https://www.lasdschools.org/interdistrictintradistrict-transfer"
+          },
+          "interdistrictTransferIn": {
+            "windowLabel": "Accepted year-round (no cutoff)",
+            "notificationLabel": "≤14 calendar days after school starts (30 days if ≤15 days prior)",
+            "feasibility": "No space anticipated",
+            "feasibilityTone": "warning",
+            "allenBill": false,
+            "allenBillLabel": "No (live-at-workplace ≥3 days/wk only)",
+            "notes": "LASD does not anticipate space (2026–27 notice). AR 5117 limited to bullying/military, full-time LASD or MVLA employees, or parents moving out (≥100 days or after 7th grade). No annual reapplication unless agreement specifies; Los Altos Hills PAUSD MOU treated as resident.",
+            "url": "https://www.lasdschools.org/interdistrictintradistrict-transfer",
+            "policyUrl": null
+          }
+        },
+        {
+          "districtShort": "MVWSD",
+          "districtName": "Mountain View Whisman School District",
+          "schoolsIncluded": [
+            "Benjamin Bubb",
+            "Amy Imai"
+          ],
+          "dataVintage": "2027–28 posted",
+          "neighborhoodRegistration": {
+            "windowLabel": "Jan 19 – Feb 5, 2027",
+            "schoolYear": "2027–28",
+            "notificationLabel": "Email notification in March",
+            "notes": "Register for neighborhood school (and optionally 1 Choice school) anytime in window for equal lottery priority; ongoing enrollment after window for current year; residency does not guarantee placement if overcrowded (BP 5116).",
+            "url": "https://www.mvwsd.org/services_and_requests/register_a_student"
+          },
+          "intradistrictOpenEnrollment": {
+            "windowLabel": "Jan 19 – Feb 5, 2027",
+            "schoolYear": "2027–28",
+            "notificationLabel": "March lottery email · 48 hrs to accept Choice offer",
+            "notes": "MVWSD residents only (Choice schools: Gabriela Mistral Dual Immersion, Stevenson PACT); requests outside attendance area not accepted after last day of Feb (AR 5116.1); waitlist expires Friday before Labor Day.",
+            "url": "https://www.mvwsd.org/services_and_requests/register_a_student/enrollment_f_a_qs"
+          },
+          "interdistrictTransferIn": {
+            "windowLabel": "No cutoff · Processed biweekly (16th & 30th/31st)",
+            "notificationLabel": "Mailed decision · 30-day denial appeal notice",
+            "feasibility": "Not anticipated (≥0.5 FTE employees only)",
+            "feasibilityTone": "warning",
+            "allenBill": true,
+            "allenBillLabel": "Yes (≥10 hrs/wk)",
+            "notes": "Home district releases first (2–4+ wks). MVWSD does not anticipate accepting non-resident IDTs except ≥0.5 FTE employees; annual renewal required before school starts (else automatic withdrawal). Allen Bill (AR 5111.1): residency may be granted for parent physically employed ≥10 hrs/wk in MVWSD, subject to grade-level overcrowding/cost.",
+            "url": "https://www.mvwsd.org/services_and_requests/register_a_student/interdistrict_transfers",
+            "policyUrl": null
+          }
+        }
       ]
     };
     /* __SCHOOLS_DATA_END__ */
@@ -1565,6 +1935,8 @@
     };
 
     const schoolsById = new Map(SCHOOLS_DATA.schools.map(s => [s.id, s]));
+    const districtPoliciesList = Array.isArray(SCHOOLS_DATA.districtPolicies) ? SCHOOLS_DATA.districtPolicies : [];
+    const districtPoliciesByShort = new Map(districtPoliciesList.map(dp => [dp.districtShort, dp]));
     const collator = new Intl.Collator(undefined, { numeric: true, sensitivity: "base" });
 
     function esc(str) {
@@ -1662,7 +2034,6 @@
             <td data-value="${ni.mathProficiencyPct}" class="tabular"><div class="mini-bar-wrap"><span class="fw-600" style="width:2.2rem;">${ni.mathProficiencyPct}%</span><span class="mini-bar-track"><span class="mini-bar-fill" style="width:${ni.mathProficiencyPct}%;background:var(--chart-2)"></span></span></div></td>
             <td data-value="${ni.reviewCount > 0 ? ni.reviewScore : ""}" class="tabular">${niRevText}</td>
             <td data-value="${sd.caElementaryRank ?? ""}" class="tabular">${sd.caElementaryRank != null ? `<div><span class="fw-600">#${sd.caElementaryRank}</span> <span class="muted">/ ${sd.caElementaryTotal.toLocaleString()}</span></div><div class="text-xs muted">${sd.stars}★ · ${sd.percentile}%ile</div>` : `<span class="badge badge-tone-muted">N/A</span>`}</td>
-            <td data-value="${oe.startDate ? oe.startDate.replaceAll("-", "") : ""}" class="tabular" title="${esc(oe.notes)}"><div class="fw-600">${esc(oe.windowLabel)}</div><div class="text-xs muted">${esc(oe.schoolYear)}</div></td>
             <td>
               <div style="display:flex;flex-wrap:wrap;align-items:center;gap:0.4rem;">
                 <a href="${esc(gs.url)}" target="_blank" rel="noopener noreferrer">GS</a>
@@ -1743,6 +2114,19 @@
         </li>
       `).join("");
 
+      const dp = districtPoliciesByShort.get(s.districtShort);
+      const regStrip = dp ? `
+        <div class="reg-strip">
+          <div class="reg-strip-info">
+            <span class="badge badge-tone-primary">Neighborhood Resident Registration</span>
+            <strong class="tabular">${esc(dp.neighborhoodRegistration.windowLabel)}</strong>
+            <span class="text-xs muted">· ${esc(dp.neighborhoodRegistration.schoolYear)} · ${esc(dp.districtShort)}</span>
+            <a href="${esc(dp.neighborhoodRegistration.url)}" target="_blank" rel="noopener noreferrer" class="text-xs fw-600">Official Registration ↗</a>
+          </div>
+          <button type="button" id="jump-to-enrollment" class="pill badge-tone-muted">Full Enrollment &amp; Transfers →</button>
+        </div>
+      ` : "";
+
       drawer.innerHTML = `
         <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:0.5rem;">
           <div>
@@ -1751,6 +2135,7 @@
           </div>
           <button type="button" id="jump-to-reviews" class="pill badge-tone-primary">Open Full Review Explorer →</button>
         </div>
+        ${regStrip}
         <div class="two-col">
           <div style="display:grid;gap:0.4rem;align-content:start;">
             <div class="text-xs fw-600" style="color:var(--success);">Notable Positive Feedback</div>
@@ -1763,6 +2148,10 @@
         </div>
       `;
       drawer.querySelector("#jump-to-reviews").addEventListener("click", () => activateTab(document.getElementById("tab-reviews"), true));
+      const jumpEnroll = drawer.querySelector("#jump-to-enrollment");
+      if (jumpEnroll) {
+        jumpEnroll.addEventListener("click", () => activateTab(document.getElementById("tab-enrollment"), true));
+      }
     }
 
     function setupSortableTable() {
@@ -2140,6 +2529,15 @@
         { label: "Niche Math Proficient", num: s => s.niche.mathProficiencyPct, dir: "max", get: s => `${s.niche.mathProficiencyPct}%` },
         { label: "Niche Reviews", num: s => s.niche.reviewCount > 0 ? s.niche.reviewScore : null, dir: "max", get: s => s.niche.reviewCount > 0 ? `${s.niche.reviewScore.toFixed(1)}/5 (${s.niche.reviewCount})` : "0 reviews" },
         { label: "SchoolDigger CA Rank", num: s => s.schoolDigger.caElementaryRank, dir: "min", get: s => s.schoolDigger.caElementaryRank != null ? `#${s.schoolDigger.caElementaryRank} of ${s.schoolDigger.caElementaryTotal.toLocaleString()} (${s.schoolDigger.percentile}%ile)` : "N/A" },
+        {
+          label: "Neighborhood Registration",
+          get: s => {
+            const dp = districtPoliciesByShort.get(s.districtShort);
+            if (!dp) return "N/A";
+            const nr = dp.neighborhoodRegistration;
+            return `${nr.windowLabel} · ${nr.schoolYear} — ${nr.notificationLabel}`;
+          }
+        },
         { label: "Open Enrollment", get: s => `${s.openEnrollment.windowLabel} (${s.openEnrollment.schoolYear}) — ${s.openEnrollment.notes}` },
         { label: "Notable Positives", get: s => s.reviews.positives.map(p => `• ${p.theme} (${p.recency})`).join("<br>"), html: true },
         { label: "Notable Negatives", get: s => s.reviews.negatives.map(n => `• ${n.theme} (${n.recency})`).join("<br>"), html: true },
@@ -2178,6 +2576,155 @@
       `;
     }
 
+    function renderEnrollmentTab() {
+      const panel = document.getElementById("enrollment-panel-inner");
+      if (!panel) return;
+      const policies = state.district === "ALL"
+        ? districtPoliciesList
+        : districtPoliciesList.filter(dp => dp.districtShort === state.district);
+
+      if (!policies.length) {
+        panel.innerHTML = `<div class="card text-xs muted">No district enrollment policies available for the current filter.</div>`;
+        return;
+      }
+
+      const toneClass = tone => (["success", "warning", "error", "primary", "muted"].includes(tone) ? `badge-tone-${tone}` : "badge-tone-muted");
+      const resetBtn = state.district !== "ALL"
+        ? `<button type="button" id="enrollment-show-all" class="pill badge-tone-primary">Show all ${districtPoliciesList.length} districts</button>`
+        : "";
+
+      const tableRows = policies.map(dp => {
+        const nr = dp.neighborhoodRegistration;
+        const oe = dp.intradistrictOpenEnrollment;
+        const idt = dp.interdistrictTransferIn;
+        return `
+          <tr>
+            <th scope="row">
+              <div class="policy-cell">
+                <div style="display:flex;flex-wrap:wrap;align-items:center;gap:0.35rem;">
+                  <span class="badge badge-tone-primary">${esc(dp.districtShort)}</span>
+                  <span class="fw-600">${esc(dp.districtName)}</span>
+                </div>
+                <div class="text-xs muted" style="font-weight:400;">Schools: ${esc(dp.schoolsIncluded.join(", "))}</div>
+                <div class="text-xs muted" style="font-weight:400;">${esc(dp.dataVintage)}</div>
+              </div>
+            </th>
+            <td>
+              <div class="policy-cell">
+                <div class="fw-600 tabular">${esc(nr.windowLabel)}</div>
+                <div class="text-xs muted">${esc(nr.schoolYear)}</div>
+                <div class="text-xs"><strong>Notification:</strong> ${esc(nr.notificationLabel)}</div>
+              </div>
+            </td>
+            <td>
+              <div class="policy-cell">
+                <div class="fw-600 tabular">${esc(oe.windowLabel)}</div>
+                <div class="text-xs muted">${esc(oe.schoolYear)}</div>
+                <div class="text-xs"><strong>Notification:</strong> ${esc(oe.notificationLabel)}</div>
+              </div>
+            </td>
+            <td>
+              <div class="policy-cell">
+                <div><span class="badge ${toneClass(idt.feasibilityTone)}">${esc(idt.feasibility)}</span></div>
+                <div class="fw-600 tabular">${esc(idt.windowLabel)}</div>
+                <div class="text-xs"><strong>Notification:</strong> ${esc(idt.notificationLabel)}</div>
+              </div>
+            </td>
+            <td>
+              <div class="policy-cell">
+                <div><span class="badge ${idt.allenBill ? "badge-tone-success" : "badge-tone-muted"}">${esc(idt.allenBillLabel)}</span></div>
+              </div>
+            </td>
+          </tr>
+        `;
+      }).join("");
+
+      const detailCards = policies.map(dp => {
+        const nr = dp.neighborhoodRegistration;
+        const oe = dp.intradistrictOpenEnrollment;
+        const idt = dp.interdistrictTransferIn;
+        const links = [
+          `<a href="${esc(nr.url)}" target="_blank" rel="noopener noreferrer">Registration ↗</a>`,
+          `<a href="${esc(oe.url)}" target="_blank" rel="noopener noreferrer">Open Enrollment ↗</a>`,
+          `<a href="${esc(idt.url)}" target="_blank" rel="noopener noreferrer">Interdistrict Transfers ↗</a>`,
+          idt.policyUrl ? `<a href="${esc(idt.policyUrl)}" target="_blank" rel="noopener noreferrer">BP 5117 ↗</a>` : ""
+        ].filter(Boolean).join("");
+
+        return `
+          <article class="card policy-card">
+            <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-start;gap:0.4rem;">
+              <div>
+                <div style="display:flex;flex-wrap:wrap;align-items:center;gap:0.4rem;">
+                  <span class="badge badge-tone-primary">${esc(dp.districtShort)}</span>
+                  <h3>${esc(dp.districtName)}</h3>
+                </div>
+                <p class="text-xs muted" style="margin-top:0.2rem;">Tracked schools: ${esc(dp.schoolsIncluded.join(", "))}</p>
+              </div>
+              <span class="badge badge-tone-muted">${esc(dp.dataVintage)}</span>
+            </div>
+
+            <div class="policy-track-list">
+              <div class="policy-track-item">
+                <div class="text-xs fw-600">Neighborhood Resident Registration</div>
+                <div class="text-xs tabular"><strong>${esc(nr.windowLabel)}</strong> <span class="muted">· ${esc(nr.schoolYear)}</span> · Notify: ${esc(nr.notificationLabel)}</div>
+                <p class="text-xs muted">${esc(nr.notes)}</p>
+              </div>
+
+              <div class="policy-track-item">
+                <div class="text-xs fw-600">Intradistrict Open Enrollment (Residents Only)</div>
+                <div class="text-xs tabular"><strong>${esc(oe.windowLabel)}</strong> <span class="muted">· ${esc(oe.schoolYear)}</span> · Notify: ${esc(oe.notificationLabel)}</div>
+                <p class="text-xs muted">${esc(oe.notes)}</p>
+              </div>
+
+              <div class="policy-track-item">
+                <div style="display:flex;flex-wrap:wrap;align-items:center;gap:0.35rem;">
+                  <span class="text-xs fw-600">Outside-District Transfer (In)</span>
+                  <span class="badge ${toneClass(idt.feasibilityTone)}">${esc(idt.feasibility)}</span>
+                  <span class="badge ${idt.allenBill ? "badge-tone-success" : "badge-tone-muted"}">Allen Bill: ${esc(idt.allenBillLabel)}</span>
+                </div>
+                <div class="text-xs tabular"><strong>${esc(idt.windowLabel)}</strong> · Notify: ${esc(idt.notificationLabel)}</div>
+                <p class="text-xs muted">${esc(idt.notes)}</p>
+              </div>
+            </div>
+
+            <div class="policy-links">${links}</div>
+          </article>
+        `;
+      }).join("");
+
+      panel.innerHTML = `
+        <div class="residency-callout" role="note">
+          <div>
+            <strong>Residency Rule:</strong> <strong>Open Enrollment</strong> is for <strong>in-district residents only</strong> across all 4 districts (SESD, CUSD, LASD, MVWSD). Outside-district families must apply via <strong>Interdistrict Transfer</strong> (initiated at their home district) or, in MVWSD only, <strong>Allen Bill</strong> workplace residency (≥10 hrs/wk).
+          </div>
+          ${resetBtn}
+        </div>
+
+        <div tabindex="0" role="region" aria-labelledby="enrollment-table-caption" class="table-wrapper enrollment-table-wrapper">
+          <table id="enrollment-table">
+            <caption id="enrollment-table-caption" class="sr-only-live">Comparison of neighborhood resident registration, intradistrict open enrollment, outside-district interdistrict transfers, notification timelines, and Allen Bill eligibility across all 4 school districts</caption>
+            <thead>
+              <tr>
+                <th scope="col">District &amp; Schools</th>
+                <th scope="col">Neighborhood Resident Registration &amp; Notification</th>
+                <th scope="col">Intradistrict Open Enrollment &amp; Notification</th>
+                <th scope="col">Outside-District Transfer (In) &amp; Notification</th>
+                <th scope="col">Allen Bill (10+ hrs/wk)</th>
+              </tr>
+            </thead>
+            <tbody>${tableRows}</tbody>
+          </table>
+        </div>
+
+        <div class="two-col">${detailCards}</div>
+      `;
+
+      const showAllBtn = panel.querySelector("#enrollment-show-all");
+      if (showAllBtn) {
+        showAllBtn.addEventListener("click", () => setDistrictFilter("ALL"));
+      }
+    }
+
     let tabsList = [];
     let panelsByTab = new Map();
 
@@ -2195,6 +2742,7 @@
           panel.removeAttribute("tabindex");
         }
       }
+      tab.scrollIntoView({ block: "nearest", inline: "nearest", container: "nearest" });
       if (focusTab) tab.focus();
     }
 
@@ -2273,6 +2821,20 @@
       renderQuickDrawer();
       renderCharts(filtered);
       renderReviewExplorer(filtered);
+      renderEnrollmentTab();
+    }
+
+    function setDistrictFilter(district) {
+      state.district = district;
+      const wrap = document.getElementById("district-filters");
+      if (wrap) {
+        wrap.querySelectorAll(".district-pill").forEach(p => {
+          const active = p.dataset.district === district;
+          p.setAttribute("aria-pressed", String(active));
+          p.className = `district-pill pill ${active ? "badge-tone-primary" : "badge-tone-muted"}`;
+        });
+      }
+      refreshAll();
     }
 
     function renderHeaderMeta() {
@@ -2306,13 +2868,7 @@
       wrap.addEventListener("click", e => {
         const btn = e.target.closest(".district-pill");
         if (!btn) return;
-        state.district = btn.dataset.district;
-        wrap.querySelectorAll(".district-pill").forEach(p => {
-          const active = p === btn;
-          p.setAttribute("aria-pressed", active);
-          p.className = `district-pill pill ${active ? "badge-tone-primary" : "badge-tone-muted"}`;
-        });
-        refreshAll();
+        setDistrictFilter(btn.dataset.district);
       });
     }
 
